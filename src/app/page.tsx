@@ -1,5 +1,6 @@
 'use client'
 
+import React, { useState } from 'react'
 import {
   Card,
   CardContent,
@@ -10,23 +11,39 @@ import {
 import {
   IndianRupee,
   Activity,
+  ChevronDown,
 } from "lucide-react"
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { Button } from "@/components/ui/button"
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import type { ChartConfig } from "@/components/ui/chart"
 import { recentSales as recentSalesData } from "@/lib/data";
 
-const chartData = [
+const monthlySalesData = [
   { month: "January", sales: 45231 },
   { month: "February", sales: 51241 },
   { month: "March", sales: 60123 },
   { month: "April", sales: 48912 },
   { month: "May", sales: 72341 },
   { month: "June", sales: 81231 },
+]
+
+const productSalesData = [
+  { product: "Headphones", sales: 25000 },
+  { product: "Tracker", sales: 18000 },
+  { product: "Monitor", sales: 32000 },
+  { product: "Chair", sales: 15000 },
+  { product: "Keyboard", sales: 22000 },
 ]
 
 const chartConfig = {
@@ -36,7 +53,13 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
+type ChartView = "month" | "product"
+
 export default function DashboardPage() {
+  const [chartView, setChartView] = useState<ChartView>("month");
+  const chartData = chartView === 'month' ? monthlySalesData : productSalesData;
+  const dataKey = chartView === 'month' ? 'month' : 'product';
+
   return (
     <>
       <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
@@ -81,20 +104,42 @@ export default function DashboardPage() {
       </div>
       <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
         <Card className="xl:col-span-2">
-          <CardHeader>
-            <CardTitle>Sales Overview</CardTitle>
-            <CardDescription>An overview of your monthly sales revenue.</CardDescription>
+          <CardHeader className="flex flex-row items-center">
+            <div className="grid gap-2">
+              <CardTitle>Sales Overview</CardTitle>
+              <CardDescription>An overview of your sales revenue.</CardDescription>
+            </div>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="ml-auto gap-1"
+                >
+                  {chartView === 'month' ? 'By Month' : 'By Product'}
+                  <ChevronDown className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => setChartView('month')}>
+                  By Month
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setChartView('product')}>
+                  By Product
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </CardHeader>
           <CardContent className="pl-2">
             <ChartContainer config={chartConfig} className="h-[300px] w-full">
               <BarChart accessibilityLayer data={chartData}>
                 <CartesianGrid vertical={false} />
                 <XAxis
-                  dataKey="month"
+                  dataKey={dataKey}
                   tickLine={false}
                   tickMargin={10}
                   axisLine={false}
-                  tickFormatter={(value) => value.slice(0, 3)}
+                  tickFormatter={(value) => chartView === 'month' ? value.slice(0, 3) : value}
                 />
                 <YAxis 
                   stroke="#888888"
