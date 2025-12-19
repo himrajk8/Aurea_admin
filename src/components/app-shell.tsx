@@ -1,4 +1,3 @@
-
 'use client'
 
 import React from 'react';
@@ -147,7 +146,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
             </main>
             <footer className="border-t bg-background p-4 text-center text-sm text-muted-foreground">
-              © 2025 Admin Inc. All rights reserved.
+              © 2024 Admin Inc. All rights reserved.
             </footer>
         </div>
       </div>
