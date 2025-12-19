@@ -51,7 +51,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
       <Sidebar collapsible="none" className="hidden border-r bg-sidebar text-sidebar-foreground md:block">
         <SidebarHeader className="p-4">
-          <Button variant="ghost" className="flex items-center gap-2 text-xl font-semibold" onClick={toggleSidebar}>
+          <Link href="/" className="flex items-center gap-2 text-xl font-semibold">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -65,7 +65,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
             </svg>
             <span>Admin</span>
-          </Button>
+          </Link>
         </SidebarHeader>
         <SidebarContent className="p-2">
           <SidebarMenu>
