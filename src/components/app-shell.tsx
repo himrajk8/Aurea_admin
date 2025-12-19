@@ -1,7 +1,6 @@
 'use client'
 
 import React from 'react';
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   Sidebar,
@@ -35,6 +34,7 @@ import {
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { ThemeToggle } from './theme-toggle'
+import Link from 'next/link'
 
 const navItems = [
   { href: '/', icon: Home, label: 'Dashboard' },
@@ -141,7 +141,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </DropdownMenuContent>
           </DropdownMenu>
         </header>
-        <main className="flex flex-1 flex-col gap-4 p-4 sm:px-6 md:gap-8">
+        <main className="flex flex-1 flex-col gap-4 p-4 sm:px-6 md:gap-8 mt-4">
           {children}
         </main>
       </SidebarInset>
