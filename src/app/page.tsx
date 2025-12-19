@@ -183,7 +183,7 @@ export default function DashboardPage() {
                       {sale.email}
                     </p>
                   </div>
-                  <div className="ml-auto font-medium">{sale.amount}</div>
+                  <div className="ml-auto font-medium text-right whitespace-nowrap">{sale.amount}</div>
                 </div>
               ))}
             </div>
