@@ -107,10 +107,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </Sidebar>
 
       <SidebarInset>
-        <main className="flex flex-1 flex-col gap-4 p-4 sm:px-6 md:gap-8 mt-4 mb-14">
-          {children}
-        </main>
-        <header className="fixed bottom-0 left-0 right-0 z-30 flex h-14 items-center gap-4 border-t bg-background px-4">
+        <header className="fixed top-0 left-0 right-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
           <SidebarTrigger className="sm:hidden" />
           <div className="relative ml-auto flex-1 md:grow-0">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -144,6 +141,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </DropdownMenuContent>
           </DropdownMenu>
         </header>
+        <main className="flex flex-1 flex-col gap-4 p-4 sm:px-6 md:gap-8 mt-14 sm:mt-4">
+          {children}
+        </main>
       </SidebarInset>
     </>
   )
