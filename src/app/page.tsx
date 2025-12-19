@@ -30,6 +30,7 @@ import { Button } from "@/components/ui/button"
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import type { ChartConfig } from "@/components/ui/chart"
 import { recentSales as recentSalesData } from "@/lib/data";
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 
 const monthlySalesData = [
   { month: "January", sales: 45231 },
@@ -64,7 +65,7 @@ export default function DashboardPage() {
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
@@ -173,6 +174,9 @@ export default function DashboardPage() {
             <div className="space-y-4">
               {recentSalesData.map((sale, index) => (
                 <div key={index} className="flex items-center gap-4">
+                  <Avatar className="h-9 w-9">
+                     <AvatarFallback>{sale.name.charAt(0)}</AvatarFallback>
+                  </Avatar>
                   <div className="grid gap-0.5">
                     <p className="text-sm font-medium leading-none">{sale.name}</p>
                     <p className="text-sm text-muted-foreground">
