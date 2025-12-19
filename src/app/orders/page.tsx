@@ -1,3 +1,5 @@
+'use client'
+
 import {
   Card,
   CardContent,
@@ -25,6 +27,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { MoreHorizontal } from "lucide-react"
 import { orders, Order } from "@/lib/data"
+import { useSearch } from "@/context/SearchContext"
 
 const statusVariantMap: Record<Order['status'], "default" | "secondary" | "outline" | "destructive"> = {
   'Pending': 'secondary',
@@ -34,6 +37,14 @@ const statusVariantMap: Record<Order['status'], "default" | "secondary" | "outli
 }
 
 export default function OrdersPage() {
+  const { searchQuery } = useSearch();
+
+  const filteredOrders = orders.filter((order) =>
+    order.customer.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    order.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    order.date.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <Card>
       <CardHeader>
@@ -57,7 +68,7 @@ export default function OrdersPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {orders.map((order) => (
+            {filteredOrders.map((order) => (
               <TableRow key={order.id}>
                 <TableCell className="font-medium">{order.id}</TableCell>
                 <TableCell>
