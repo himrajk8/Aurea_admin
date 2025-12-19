@@ -1,8 +1,9 @@
 'use client'
 
-import React from 'react';
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+
 import {
   Sidebar,
   SidebarContent,
@@ -13,6 +14,7 @@ import {
   SidebarMenuButton,
   useSidebar,
 } from '@/components/ui/sidebar'
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,8 +23,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+
 import {
   Home,
   Package,
@@ -31,36 +36,49 @@ import {
   Search,
   LogOut,
 } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
+
 import { ThemeToggle } from './theme-toggle'
-import { useSearch } from '@/context/SearchContext';
-import { useToast } from '@/hooks/use-toast';
+import { useSearch } from '@/context/SearchContext'
+import { useToast } from '@/hooks/use-toast'
 
 const navItems = [
   { href: '/', icon: Home, label: 'Dashboard' },
   { href: '/orders', icon: ShoppingCart, label: 'Orders', badge: '6' },
   { href: '/products', icon: Package, label: 'Products' },
   { href: '/users', icon: Users, label: 'Users' },
-];
+]
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const [mounted, setMounted] = useState(false)
+
   const pathname = usePathname()
-  const { searchQuery, setSearchQuery } = useSearch();
-  const { toggleSidebar } = useSidebar();
-  const { toast } = useToast();
+  const { searchQuery, setSearchQuery } = useSearch()
+  const { toggleSidebar } = useSidebar()
+  const { toast } = useToast()
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) return null   // 🔑 hydration fix
 
   const handleLogout = () => {
     toast({
       title: 'Coming Soon!',
       description: 'Logout functionality is not yet implemented.',
-    });
-  };
+    })
+  }
 
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
+      
+      {/* Sidebar */}
       <Sidebar className="hidden border-r bg-sidebar text-sidebar-foreground md:block">
         <SidebarHeader className="p-4">
-          <button onClick={toggleSidebar} className="flex items-center gap-2 text-xl font-semibold">
+          <button
+            onClick={toggleSidebar}
+            className="flex items-center gap-2 text-xl font-semibold"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -71,11 +89,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               strokeLinejoin="round"
               className="h-6 w-6 text-primary"
             >
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
             </svg>
             <span>Admin</span>
           </button>
         </SidebarHeader>
+
         <SidebarContent className="p-2">
           <SidebarMenu>
             {navItems.map((item) => (
@@ -89,7 +108,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <item.icon />
                     <span>{item.label}</span>
                     {item.badge && (
-                      <Badge variant="secondary" className="ml-auto !text-foreground">
+                      <Badge variant="secondary" className="ml-auto">
                         {item.badge}
                       </Badge>
                     )}
@@ -100,35 +119,36 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </SidebarMenu>
         </SidebarContent>
       </Sidebar>
+
+      {/* Main */}
       <div className="flex flex-col">
-        <header className="flex h-14 shrink-0 items-center gap-4 border-b bg-background px-4 lg:h-[60px] lg:px-6">
+        <header className="flex h-14 items-center gap-4 border-b bg-background px-4 lg:h-[60px] lg:px-6">
           <SidebarTrigger className="md:hidden" />
+
           <div className="w-full flex-1">
-            <form>
-              <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                  type="search"
-                  placeholder="Search orders, products..."
-                  className="w-full appearance-none bg-card pl-8 shadow-none md:w-2/3 lg:w-1/3"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-              </div>
-            </form>
+            <div className="relative">
+              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+              <Input
+                type="search"
+                placeholder="Search orders, products..."
+                className="w-full pl-8 md:w-2/3 lg:w-1/3"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
           </div>
+
+          {/* Theme Toggle (hydration safe) */}
           <ThemeToggle />
+
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button
-                variant="secondary"
-                size="icon"
-                className="rounded-full"
-              >
+              <Button variant="secondary" size="icon" className="rounded-full">
                 AD
                 <span className="sr-only">Toggle user menu</span>
               </Button>
             </DropdownMenuTrigger>
+
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>My Account</DropdownMenuLabel>
               <DropdownMenuSeparator />
@@ -139,15 +159,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </DropdownMenuContent>
           </DropdownMenu>
         </header>
-        <div className="flex flex-1 flex-col overflow-auto">
-            <main className="flex-1 p-4 lg:p-6">
-                <div className="flex flex-col gap-4">
-                    {children}
-                </div>
-            </main>
-        </div>
+
+        <main className="flex-1 p-4 lg:p-6">
+          <div className="flex flex-col gap-4">{children}</div>
+        </main>
+
         <footer className="border-t bg-background p-4 text-center text-sm text-muted-foreground">
-            © 2024 Admin Inc. All rights reserved.
+          © 2024 Admin Inc. All rights reserved.
         </footer>
       </div>
     </div>
