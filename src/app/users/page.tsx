@@ -44,7 +44,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { MoreHorizontal, PlusCircle } from "lucide-react"
+import { MoreHorizontal, PlusCircle, CheckCircle, XCircle } from "lucide-react"
 import { users as initialUsers, User } from "@/lib/data"
 import { useToast } from "@/hooks/use-toast"
 
@@ -60,11 +60,43 @@ const defaultNewUser: Omit<User, 'id' | 'lastLogin'> = {
   role: 'Viewer'
 }
 
+const permissionsByRole = {
+  Administrator: {
+    dashboard: { view: true },
+    orders: { view: true, edit: true, delete: true },
+    products: { view: true, add: true, edit: true, delete: true },
+    users: { view: true, add: true, edit: true, delete: true },
+  },
+  Editor: {
+    dashboard: { view: true },
+    orders: { view: true, edit: true, delete: false },
+    products: { view: true, add: true, edit: true, delete: false },
+    users: { view: false, add: false, edit: false, delete: false },
+  },
+  Viewer: {
+    dashboard: { view: true },
+    orders: { view: true, edit: false, delete: false },
+    products: { view: true, add: false, edit: false, delete: false },
+    users: { view: false, add: false, edit: false, delete: false },
+  },
+};
+
+const permissionLabels = {
+  view: 'View',
+  add: 'Add',
+  edit: 'Edit',
+  delete: 'Delete',
+};
+
+const permissionSections = ['dashboard', 'orders', 'products', 'users'];
+
+
 export default function UsersPage() {
   const { toast } = useToast()
   const [users, setUsers] = useState<User[]>(initialUsers)
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
   const [isAddUserDialogOpen, setIsAddUserDialogOpen] = useState(false)
+  const [isPermissionsDialogOpen, setIsPermissionsDialogOpen] = useState(false)
   const [selectedUser, setSelectedUser] = useState<User | null>(null)
   const [selectedRole, setSelectedRole] = useState<User['role'] | ''>('')
   const [newUserData, setNewUserData] = useState(defaultNewUser)
@@ -74,6 +106,11 @@ export default function UsersPage() {
     setSelectedRole(user.role)
     setIsEditDialogOpen(true)
   }
+
+  const handleViewPermissionsClick = (user: User) => {
+    setSelectedUser(user);
+    setIsPermissionsDialogOpen(true);
+  };
 
   const handleRoleChange = (role: User['role']) => {
     setSelectedRole(role)
@@ -132,7 +169,7 @@ export default function UsersPage() {
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>Actions</DropdownMenuLabel>
         <DropdownMenuItem onClick={() => handleEditClick(user)}>Edit Role</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => handleActionClick('View Permissions')}>View Permissions</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => handleViewPermissionsClick(user)}>View Permissions</DropdownMenuItem>
         <DropdownMenuItem className="text-destructive" onClick={() => handleActionClick('Delete User')}>Delete User</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -309,6 +346,49 @@ export default function UsersPage() {
               <Button variant="outline">Cancel</Button>
             </DialogClose>
             <Button onClick={handleAddUser}>Add User</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* View Permissions Dialog */}
+      <Dialog open={isPermissionsDialogOpen} onOpenChange={setIsPermissionsDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Permissions for {selectedUser?.name}</DialogTitle>
+            <DialogDescription>
+              Role: <Badge variant={selectedUser ? roleVariantMap[selectedUser.role] : 'outline'} className={selectedUser && roleVariantMap[selectedUser.role] === 'default' ? 'bg-primary text-primary-foreground' : ''}>
+                {selectedUser?.role}
+              </Badge>
+            </DialogDescription>
+          </DialogHeader>
+          {selectedUser && (
+            <div className="py-4 space-y-4">
+              {permissionSections.map((section) => (
+                <div key={section}>
+                  <h4 className="font-semibold capitalize mb-2">{section}</h4>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">
+                    {Object.entries(permissionLabels).map(([key, label]) => {
+                      const hasPermission = (permissionsByRole[selectedUser.role] as any)[section]?.[key] ?? false;
+                      return (
+                        <div key={key} className="flex items-center gap-2">
+                          {hasPermission ? (
+                            <CheckCircle className="h-4 w-4 text-green-500" />
+                          ) : (
+                            <XCircle className="h-4 w-4 text-destructive" />
+                          )}
+                          <span>{label}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Close</Button>
+            </DialogClose>
           </DialogFooter>
         </DialogContent>
       </Dialog>
