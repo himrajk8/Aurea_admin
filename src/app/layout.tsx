@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/toaster'
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AppShell } from '@/components/app-shell';
+import { SearchProvider } from '@/context/SearchContext';
 
 export const metadata: Metadata = {
   title: 'Admin',
@@ -24,11 +25,13 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <SidebarProvider defaultOpen>
-            <AppShell>
-              {children}
-            </AppShell>
-          </SidebarProvider>
+          <SearchProvider>
+            <SidebarProvider defaultOpen>
+              <AppShell>
+                {children}
+              </AppShell>
+            </SidebarProvider>
+          </SearchProvider>
           <Toaster />
         </ThemeProvider>
       </body>

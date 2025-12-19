@@ -45,6 +45,7 @@ import { Label } from "@/components/ui/label"
 import { MoreHorizontal, PlusCircle } from "lucide-react"
 import { products as productsData, Product } from "@/lib/data"
 import { useToast } from "@/hooks/use-toast"
+import { useSearch } from "@/context/SearchContext"
 
 const statusVariantMap: Record<Product['status'], "default" | "secondary" | "outline"> = {
   'In Stock': 'default',
@@ -64,6 +65,7 @@ export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>(productsData)
   const [isAddProductDialogOpen, setIsAddProductDialogOpen] = useState(false)
   const [newProductData, setNewProductData] = useState(defaultNewProduct)
+  const { searchQuery } = useSearch();
 
   const handleAddProduct = () => {
     if (newProductData.name && newProductData.price > 0) {
@@ -94,6 +96,10 @@ export default function ProductsPage() {
       description: `The "${action}" functionality is not yet implemented.`,
     })
   }
+
+  const filteredProducts = products.filter((product) =>
+    product.name.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
     <>
@@ -130,7 +136,7 @@ export default function ProductsPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {products.map((product) => (
+                {filteredProducts.map((product) => (
                   <TableRow key={product.id}>
                     <TableCell className="hidden sm:table-cell">
                       <Image
@@ -174,7 +180,7 @@ export default function ProductsPage() {
           </CardContent>
           <CardFooter>
             <div className="text-xs text-muted-foreground">
-              Showing <strong>1-{products.length}</strong> of <strong>{products.length}</strong> products
+              Showing <strong>1-{filteredProducts.length}</strong> of <strong>{products.length}</strong> products
             </div>
           </CardFooter>
         </Card>

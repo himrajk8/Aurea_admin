@@ -32,6 +32,7 @@ import {
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { ThemeToggle } from './theme-toggle'
+import { useSearch } from '@/context/SearchContext';
 
 const navItems = [
   { href: '/', icon: Home, label: 'Dashboard' },
@@ -42,6 +43,7 @@ const navItems = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
+  const { searchQuery, setSearchQuery } = useSearch();
 
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
@@ -103,6 +105,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   type="search"
                   placeholder="Search products..."
                   className="w-full appearance-none bg-card pl-8 shadow-none md:w-2/3 lg:w-1/3"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
             </form>
