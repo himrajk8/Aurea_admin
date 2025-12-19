@@ -7,7 +7,6 @@ import {
   Sidebar,
   SidebarContent,
   SidebarHeader,
-  SidebarInset,
   SidebarTrigger,
   SidebarMenu,
   SidebarMenuItem,

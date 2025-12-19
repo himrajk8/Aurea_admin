@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster'
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { ThemeProvider } from '@/components/theme-provider';
+import { AppShell } from '@/components/app-shell';
 
 export const metadata: Metadata = {
   title: 'Admin',
@@ -24,7 +25,9 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <SidebarProvider defaultOpen>
-            {children}
+            <AppShell>
+              {children}
+            </AppShell>
           </SidebarProvider>
           <Toaster />
         </ThemeProvider>
