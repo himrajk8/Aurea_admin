@@ -1,3 +1,6 @@
+'use client'
+
+import React, { useState } from "react"
 import Image from "next/image"
 import {
   Card,
@@ -19,10 +22,29 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogClose,
+  DialogDescription,
+} from "@/components/ui/dialog"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { MoreHorizontal, PlusCircle } from "lucide-react"
 import { products as productsData, Product } from "@/lib/data"
+import { useToast } from "@/hooks/use-toast"
 
 const statusVariantMap: Record<Product['status'], "default" | "secondary" | "outline"> = {
   'In Stock': 'default',
@@ -30,89 +52,206 @@ const statusVariantMap: Record<Product['status'], "default" | "secondary" | "out
   'Out of Stock': 'outline',
 }
 
+const defaultNewProduct: Omit<Product, 'id' | 'image'> = {
+  name: '',
+  price: 0,
+  stock: 0,
+  status: 'In Stock',
+}
+
 export default function ProductsPage() {
+  const { toast } = useToast()
+  const [products, setProducts] = useState<Product[]>(productsData)
+  const [isAddProductDialogOpen, setIsAddProductDialogOpen] = useState(false)
+  const [newProductData, setNewProductData] = useState(defaultNewProduct)
+
+  const handleAddProduct = () => {
+    if (newProductData.name && newProductData.price > 0) {
+      const newProduct: Product = {
+        id: `PROD00${products.length + 1}`,
+        ...newProductData,
+        image: { url: `https://picsum.photos/seed/${products.length + 1}/64/64`, hint: 'placeholder' }
+      }
+      setProducts([...products, newProduct])
+      setIsAddProductDialogOpen(false)
+      setNewProductData(defaultNewProduct)
+      toast({
+        title: 'Product Added',
+        description: `${newProduct.name} has been added successfully.`,
+      })
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Validation Error',
+        description: 'Please fill out at least Name and Price.',
+      })
+    }
+  }
+
+  const handleActionClick = (action: string) => {
+    toast({
+      title: "Coming Soon!",
+      description: `The "${action}" functionality is not yet implemented.`,
+    })
+  }
+
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center">
-        <div className="flex-1">
-          <h1 className="font-semibold text-lg md:text-2xl">Products</h1>
-          <p className="text-sm text-muted-foreground">
-            Manage your products and view their sales performance.
-          </p>
-        </div>
-        <Button size="sm" className="ml-auto gap-1">
-          <PlusCircle className="h-4 w-4" />
-          Add Product
-        </Button>
-      </div>
-      <Card>
-        <CardContent className="pt-6">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="hidden w-[100px] sm:table-cell">
-                  <span className="sr-only">Image</span>
-                </TableHead>
-                <TableHead>Name</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="hidden md:table-cell">Price</TableHead>
-                <TableHead className="hidden md:table-cell">
-                  Stock
-                </TableHead>
-                <TableHead>
-                  <span className="sr-only">Actions</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {productsData.map((product) => (
-                <TableRow key={product.id}>
-                  <TableCell className="hidden sm:table-cell">
-                    <Image
-                      alt="Product image"
-                      className="aspect-square rounded-md object-cover"
-                      height="64"
-                      src={product.image.url}
-                      width="64"
-                      data-ai-hint={product.image.hint}
-                    />
-                  </TableCell>
-                  <TableCell className="font-medium">{product.name}</TableCell>
-                  <TableCell>
-                    <Badge variant={statusVariantMap[product.status]} className={statusVariantMap[product.status] === 'default' ? 'bg-primary text-primary-foreground' : ''}>{product.status}</Badge>
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    ₹{product.price.toFixed(2)}
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    {product.stock}
-                  </TableCell>
-                  <TableCell>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button aria-haspopup="true" size="icon" variant="ghost">
-                          <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Toggle menu</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                        <DropdownMenuItem>Edit</DropdownMenuItem>
-                        <DropdownMenuItem className="text-destructive">Delete</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-        <CardFooter>
-          <div className="text-xs text-muted-foreground">
-            Showing <strong>1-5</strong> of <strong>{productsData.length}</strong> products
+    <>
+      <div className="flex flex-col gap-4">
+        <div className="flex items-center">
+          <div className="flex-1">
+            <h1 className="font-semibold text-lg md:text-2xl">Products</h1>
+            <p className="text-sm text-muted-foreground">
+              Manage your products and view their sales performance.
+            </p>
           </div>
-        </CardFooter>
-      </Card>
-    </div>
+          <Button size="sm" className="ml-auto gap-1" onClick={() => setIsAddProductDialogOpen(true)}>
+            <PlusCircle className="h-4 w-4" />
+            Add Product
+          </Button>
+        </div>
+        <Card>
+          <CardContent className="pt-6">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="hidden w-[100px] sm:table-cell">
+                    <span className="sr-only">Image</span>
+                  </TableHead>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="hidden md:table-cell">Price</TableHead>
+                  <TableHead className="hidden md:table-cell">
+                    Stock
+                  </TableHead>
+                  <TableHead>
+                    <span className="sr-only">Actions</span>
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {products.map((product) => (
+                  <TableRow key={product.id}>
+                    <TableCell className="hidden sm:table-cell">
+                      <Image
+                        alt="Product image"
+                        className="aspect-square rounded-md object-cover"
+                        height="64"
+                        src={product.image.url}
+                        width="64"
+                        data-ai-hint={product.image.hint}
+                      />
+                    </TableCell>
+                    <TableCell className="font-medium">{product.name}</TableCell>
+                    <TableCell>
+                      <Badge variant={statusVariantMap[product.status]} className={statusVariantMap[product.status] === 'default' ? 'bg-primary text-primary-foreground' : ''}>{product.status}</Badge>
+                    </TableCell>
+                    <TableCell className="hidden md:table-cell">
+                      ₹{product.price.toFixed(2)}
+                    </TableCell>
+                    <TableCell className="hidden md:table-cell">
+                      {product.stock}
+                    </TableCell>
+                    <TableCell>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button aria-haspopup="true" size="icon" variant="ghost">
+                            <MoreHorizontal className="h-4 w-4" />
+                            <span className="sr-only">Toggle menu</span>
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                          <DropdownMenuItem onClick={() => handleActionClick('Edit')}>Edit</DropdownMenuItem>
+                          <DropdownMenuItem className="text-destructive" onClick={() => handleActionClick('Delete')}>Delete</DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+          <CardFooter>
+            <div className="text-xs text-muted-foreground">
+              Showing <strong>1-{products.length}</strong> of <strong>{products.length}</strong> products
+            </div>
+          </CardFooter>
+        </Card>
+      </div>
+
+      {/* Add Product Dialog */}
+      <Dialog open={isAddProductDialogOpen} onOpenChange={setIsAddProductDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Add New Product</DialogTitle>
+            <DialogDescription>
+              Enter the details for the new product.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="name" className="text-right">
+                Name
+              </Label>
+              <Input
+                id="name"
+                value={newProductData.name}
+                onChange={(e) => setNewProductData({ ...newProductData, name: e.target.value })}
+                className="col-span-3"
+              />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="price" className="text-right">
+                Price
+              </Label>
+              <Input
+                id="price"
+                type="number"
+                value={newProductData.price}
+                onChange={(e) => setNewProductData({ ...newProductData, price: parseFloat(e.target.value) || 0 })}
+                className="col-span-3"
+              />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="stock" className="text-right">
+                Stock
+              </Label>
+              <Input
+                id="stock"
+                type="number"
+                value={newProductData.stock}
+                onChange={(e) => setNewProductData({ ...newProductData, stock: parseInt(e.target.value) || 0 })}
+                className="col-span-3"
+              />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="status" className="text-right">
+                Status
+              </Label>
+              <Select
+                onValueChange={(value: Product['status']) => setNewProductData({ ...newProductData, status: value })}
+                defaultValue={newProductData.status}
+              >
+                <SelectTrigger className="col-span-3">
+                  <SelectValue placeholder="Select a status" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="In Stock">In Stock</SelectItem>
+                  <SelectItem value="Low Stock">Low Stock</SelectItem>
+                  <SelectItem value="Out of Stock">Out of Stock</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button onClick={handleAddProduct}>Add Product</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   )
 }
