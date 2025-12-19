@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster'
-import { AppShell } from '@/components/app-shell'
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { ThemeProvider } from '@/components/theme-provider';
 
@@ -25,9 +24,7 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <SidebarProvider defaultOpen>
-              <AppShell>
-                {children}
-              </AppShell>
+            {children}
           </SidebarProvider>
           <Toaster />
         </ThemeProvider>
