@@ -1,3 +1,4 @@
+
 'use client'
 
 import React, { useState } from "react"
@@ -189,6 +190,9 @@ export default function UsersPage() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Edit Role for {selectedUser?.name}</DialogTitle>
+            <DialogDescription>
+              Select a new role for this user.
+            </DialogDescription>
           </DialogHeader>
           <div className="py-4">
             <Select onValueChange={(value: User['role']) => handleRoleChange(value)} defaultValue={selectedRole || undefined}>

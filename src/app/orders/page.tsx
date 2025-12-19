@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useState } from "react"
@@ -172,6 +173,9 @@ export default function OrdersPage() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Update Status for Order {selectedOrder?.id}</DialogTitle>
+            <DialogDescription>
+              Select a new status for the order.
+            </DialogDescription>
           </DialogHeader>
           <div className="py-4">
             <Select onValueChange={(value: Order['status']) => handleStatusChange(value)} defaultValue={selectedStatus || undefined}>

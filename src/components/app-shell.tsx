@@ -17,6 +17,7 @@ import {
   Sheet,
   SheetContent,
 } from '@/components/ui/sidebar'
+import { SheetDescription, SheetTitle } from '@/components/ui/sheet'
 
 import {
   DropdownMenu,
@@ -132,6 +133,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const mobileSidebar = (
     <Sheet open={openMobile} onOpenChange={setOpenMobile}>
         <SheetContent side="left" className="bg-sidebar text-sidebar-foreground p-0 w-72" hideClose>
+            <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+            <SheetDescription className="sr-only">Navigation links for the application.</SheetDescription>
              <SidebarHeader className="p-4">
           <button
             onClick={toggleSidebar}
