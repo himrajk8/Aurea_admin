@@ -1,3 +1,4 @@
+
 'use client'
 
 import React, { useState } from 'react'
@@ -169,10 +170,10 @@ export default function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="space-y-8">
+            <div className="space-y-4">
               {recentSalesData.map((sale, index) => (
-                <div key={index} className="flex items-center">
-                  <div className="ml-4 space-y-1">
+                <div key={index} className="flex items-center gap-4">
+                  <div className="grid gap-0.5">
                     <p className="text-sm font-medium leading-none">{sale.name}</p>
                     <p className="text-sm text-muted-foreground">
                       {sale.email}

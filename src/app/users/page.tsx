@@ -5,6 +5,9 @@ import React, { useState } from "react"
 import {
   Card,
   CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
 } from "@/components/ui/card"
 import {
   Table,
@@ -117,6 +120,23 @@ export default function UsersPage() {
       description: `The "${action}" functionality is not yet implemented.`,
     })
   }
+  
+  const UserActions = ({ user }: { user: User }) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button aria-haspopup="true" size="icon" variant="ghost">
+          <MoreHorizontal className="h-4 w-4" />
+          <span className="sr-only">Toggle menu</span>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+        <DropdownMenuItem onClick={() => handleEditClick(user)}>Edit Role</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => handleActionClick('View Permissions')}>View Permissions</DropdownMenuItem>
+        <DropdownMenuItem className="text-destructive" onClick={() => handleActionClick('Delete User')}>Delete User</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
 
   return (
     <>
@@ -135,52 +155,69 @@ export default function UsersPage() {
         </div>
         <Card>
           <CardContent className="pt-6">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>User</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead className="hidden md:table-cell">Last Login</TableHead>
-                  <TableHead>
-                    <span className="sr-only">Actions</span>
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {users.map((user) => (
-                  <TableRow key={user.id}>
-                    <TableCell>
-                      <div className="flex items-center gap-3">
-                        <div className="grid gap-0.5">
-                          <p className="font-medium leading-none">{user.name}</p>
-                          <p className="text-sm text-muted-foreground">{user.email}</p>
-                        </div>
+            {/* Mobile View */}
+            <div className="md:hidden">
+              {users.map((user) => (
+                <Card key={user.id} className="mb-4">
+                  <CardHeader>
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <CardTitle className="text-lg">{user.name}</CardTitle>
+                        <CardDescription>{user.email}</CardDescription>
                       </div>
-                    </TableCell>
-                    <TableCell>
+                      <UserActions user={user} />
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-muted-foreground">Role</span>
                       <Badge variant={roleVariantMap[user.role]} className={roleVariantMap[user.role] === 'default' ? 'bg-primary text-primary-foreground' : ''}>{user.role}</Badge>
-                    </TableCell>
-                    <TableCell className="hidden md:table-cell">{user.lastLogin}</TableCell>
-                    <TableCell>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button aria-haspopup="true" size="icon" variant="ghost">
-                            <MoreHorizontal className="h-4 w-4" />
-                            <span className="sr-only">Toggle menu</span>
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                          <DropdownMenuItem onClick={() => handleEditClick(user)}>Edit Role</DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleActionClick('View Permissions')}>View Permissions</DropdownMenuItem>
-                          <DropdownMenuItem className="text-destructive" onClick={() => handleActionClick('Delete User')}>Delete User</DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </TableCell>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-muted-foreground">Last Login</span>
+                      <span>{user.lastLogin}</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {/* Desktop View */}
+            <div className="hidden md:block">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>User</TableHead>
+                    <TableHead>Role</TableHead>
+                    <TableHead className="hidden md:table-cell">Last Login</TableHead>
+                    <TableHead>
+                      <span className="sr-only">Actions</span>
+                    </TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {users.map((user) => (
+                    <TableRow key={user.id}>
+                      <TableCell>
+                        <div className="flex items-center gap-3">
+                          <div className="grid gap-0.5">
+                            <p className="font-medium leading-none">{user.name}</p>
+                            <p className="text-sm text-muted-foreground">{user.email}</p>
+                          </div>
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant={roleVariantMap[user.role]} className={roleVariantMap[user.role] === 'default' ? 'bg-primary text-primary-foreground' : ''}>{user.role}</Badge>
+                      </TableCell>
+                      <TableCell className="hidden md:table-cell">{user.lastLogin}</TableCell>
+                      <TableCell>
+                        <UserActions user={user} />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           </CardContent>
         </Card>
       </div>
