@@ -1,3 +1,4 @@
+
 import { PlaceHolderImages } from './placeholder-images';
 
 const findImage = (id: string, fallbackSeed: string) => {
@@ -39,7 +40,7 @@ export type Order = {
 export const orders: Order[] = [
   { 
     id: 'ORD001', 
-    customer: { name: 'John Doe', email: 'john.doe@example.com' }, 
+    customer: { name: 'Ravi Kumar', email: 'ravi.kumar@example.com' }, 
     date: '2023-10-26', 
     status: 'Delivered', 
     total: 289.98,
@@ -50,7 +51,7 @@ export const orders: Order[] = [
   },
   { 
     id: 'ORD002', 
-    customer: { name: 'Jane Smith', email: 'jane.smith@example.com' }, 
+    customer: { name: 'Sunita Sharma', email: 'sunita.sharma@example.com' }, 
     date: '2023-10-25', 
     status: 'Shipped', 
     total: 199.99,
@@ -60,7 +61,7 @@ export const orders: Order[] = [
   },
   { 
     id: 'ORD003', 
-    customer: { name: 'Bob Johnson', email: 'bob.johnson@example.com' }, 
+    customer: { name: 'Arjun Singh', email: 'arjun.singh@example.com' }, 
     date: '2023-10-24', 
     status: 'Pending', 
     total: 89.99,
@@ -70,7 +71,7 @@ export const orders: Order[] = [
   },
   { 
     id: 'ORD004', 
-    customer: { name: 'Alice Williams', email: 'alice.williams@example.com' }, 
+    customer: { name: 'Priya Patel', email: 'priya.patel@example.com' }, 
     date: '2023-10-23', 
     status: 'Canceled', 
     total: 250.00,
@@ -80,7 +81,7 @@ export const orders: Order[] = [
   },
   { 
     id: 'ORD005', 
-    customer: { name: 'Charlie Brown', email: 'charlie.brown@example.com' }, 
+    customer: { name: 'Vijay Gupta', email: 'vijay.gupta@example.com' }, 
     date: '2023-10-22', 
     status: 'Delivered', 
     total: 629.98,
@@ -101,11 +102,11 @@ export type User = {
 };
 
 export const users: User[] = [
-  { id: 'USR001', name: 'Admin User', email: 'admin@example.com', role: 'Administrator', lastLogin: '2023-10-26 10:00 AM' },
-  { id: 'USR002', name: 'Editor User', email: 'editor@example.com', role: 'Editor', lastLogin: '2023-10-26 09:30 AM' },
-  { id: 'USR003', name: 'Viewer User', email: 'viewer@example.com', role: 'Viewer', lastLogin: '2023-10-25 02:15 PM' },
-  { id: 'USR004', name: 'Jane Doe', email: 'jane.doe@example.com', role: 'Editor', lastLogin: '2023-10-24 11:00 AM' },
-  { id: 'USR005', name: 'Sam Wilson', email: 'sam.wilson@example.com', role: 'Viewer', lastLogin: '2023-10-26 11:45 AM' },
+  { id: 'USR001', name: 'Aditya Sharma', email: 'aditya.sharma@example.com', role: 'Administrator', lastLogin: '2023-10-26 10:00 AM' },
+  { id: 'USR002', name: 'Meera Iyer', email: 'meera.iyer@example.com', role: 'Editor', lastLogin: '2023-10-26 09:30 AM' },
+  { id: 'USR003', name: 'Karan Malhotra', email: 'karan.malhotra@example.com', role: 'Viewer', lastLogin: '2023-10-25 02:15 PM' },
+  { id: 'USR004', name: 'Sunita Sharma', email: 'sunita.sharma@example.com', role: 'Editor', lastLogin: '2023-10-24 11:00 AM' },
+  { id: 'USR005', name: 'Rohan Mehta', email: 'rohan.mehta@example.com', role: 'Viewer', lastLogin: '2023-10-26 11:45 AM' },
 ];
 
 export type RecentSale = {
@@ -115,9 +116,9 @@ export type RecentSale = {
 }
 
 export const recentSales: RecentSale[] = [
-  { name: 'Olivia Martin', email: 'olivia.martin@email.com', amount: '+₹1,999.00' },
-  { name: 'Jackson Lee', email: 'jackson.lee@email.com', amount: '+₹39.00' },
-  { name: 'Isabella Nguyen', email: 'isabella.nguyen@email.com', amount: '+₹299.00' },
-  { name: 'William Kim', email: 'will@email.com', amount: '+₹99.00' },
-  { name: 'Sofia Davis', email: 'sofia.davis@email.com', amount: '+₹39.00' },
+  { name: 'Priya Sharma', email: 'priya.sharma@email.com', amount: '+₹1,999.00' },
+  { name: 'Rohan Gupta', email: 'rohan.gupta@email.com', amount: '+₹39.00' },
+  { name: 'Ananya Reddy', email: 'ananya.reddy@email.com', amount: '+₹299.00' },
+  { name: 'Vikram Singh', email: 'vikram.singh@email.com', amount: '+₹99.00' },
+  { name: 'Aisha Khan', email: 'aisha.khan@email.com', amount: '+₹39.00' },
 ];
