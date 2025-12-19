@@ -113,17 +113,19 @@ export default function DashboardPage() {
     }
 
     return (
-      <div className="flex items-center gap-4">
-        <Avatar className="h-9 w-9 border">
-            <AvatarFallback>{sale.name.charAt(0)}</AvatarFallback>
-        </Avatar>
-        <div className="grid gap-0.5">
-          <p className="text-sm font-medium leading-none">{sale.name}</p>
-          <p className="text-sm text-muted-foreground">
-            {sale.email}
-          </p>
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <Avatar className="h-9 w-9 border">
+              <AvatarFallback>{sale.name.charAt(0)}</AvatarFallback>
+          </Avatar>
+          <div className="grid gap-0.5">
+            <p className="text-sm font-medium leading-none">{sale.name}</p>
+            <p className="text-sm text-muted-foreground">
+              {sale.email}
+            </p>
+          </div>
         </div>
-        <div className="ml-auto font-medium text-right whitespace-nowrap">{sale.amount}</div>
+        <div className="font-medium text-right whitespace-nowrap">{sale.amount}</div>
       </div>
     );
   };
