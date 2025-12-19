@@ -14,6 +14,7 @@ import {
   ChevronDown,
   CreditCard,
   DollarSign,
+  MoreHorizontal,
 } from "lucide-react"
 import {
   ChartContainer,
@@ -25,12 +26,23 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu"
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import type { ChartConfig } from "@/components/ui/chart"
-import { recentSales as recentSalesData } from "@/lib/data";
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { recentSales as recentSalesData, RecentSale } from "@/lib/data";
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { useIsMobile } from '@/hooks/use-mobile'
 
 const monthlySalesData = [
   { month: "January", sales: 45231 },
@@ -62,6 +74,59 @@ export default function DashboardPage() {
   const [chartView, setChartView] = useState<ChartView>("month");
   const chartData = chartView === 'month' ? monthlySalesData : productSalesData;
   const dataKey = chartView === 'month' ? 'month' : 'product';
+  const isMobile = useIsMobile();
+  const [selectedSale, setSelectedSale] = useState<RecentSale | null>(null);
+  const [isDetailsDialogOpen, setIsDetailsDialogOpen] = useState(false);
+
+  const handleViewDetailsClick = (sale: RecentSale) => {
+    setSelectedSale(sale);
+    setIsDetailsDialogOpen(true);
+  };
+
+  const RecentSalesContent = ({ sale }: { sale: RecentSale }) => {
+    if (isMobile) {
+      return (
+        <div className="flex items-center gap-4">
+          <Avatar className="h-9 w-9">
+             <AvatarFallback>{sale.name.charAt(0)}</AvatarFallback>
+          </Avatar>
+          <div className="grid gap-0.5">
+            <p className="text-sm font-medium leading-none">{sale.name}</p>
+          </div>
+          <div className="ml-auto flex items-center gap-2">
+             <div className="font-medium text-right whitespace-nowrap">{sale.amount}</div>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button aria-haspopup="true" size="icon" variant="ghost">
+                  <MoreHorizontal className="h-4 w-4" />
+                  <span className="sr-only">Toggle menu</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                <DropdownMenuItem onClick={() => handleViewDetailsClick(sale)}>View Details</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="flex items-center gap-4">
+        <Avatar className="h-9 w-9">
+            <AvatarFallback>{sale.name.charAt(0)}</AvatarFallback>
+        </Avatar>
+        <div className="grid gap-0.5">
+          <p className="text-sm font-medium leading-none">{sale.name}</p>
+          <p className="text-sm text-muted-foreground">
+            {sale.email}
+          </p>
+        </div>
+        <div className="ml-auto font-medium text-right whitespace-nowrap">{sale.amount}</div>
+      </div>
+    );
+  };
 
   return (
     <>
@@ -173,23 +238,42 @@ export default function DashboardPage() {
           <CardContent>
             <div className="space-y-4">
               {recentSalesData.map((sale, index) => (
-                <div key={index} className="flex items-center gap-4">
-                  <Avatar className="h-9 w-9">
-                     <AvatarFallback>{sale.name.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <div className="grid gap-0.5">
-                    <p className="text-sm font-medium leading-none">{sale.name}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {sale.email}
-                    </p>
-                  </div>
-                  <div className="ml-auto font-medium text-right whitespace-nowrap">{sale.amount}</div>
-                </div>
+                <RecentSalesContent key={index} sale={sale} />
               ))}
             </div>
           </CardContent>
         </Card>
       </div>
+
+      <Dialog open={isDetailsDialogOpen} onOpenChange={setIsDetailsDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Sale Details</DialogTitle>
+            <DialogDescription>
+              Details for the recent sale.
+            </DialogDescription>
+          </DialogHeader>
+          {selectedSale && (
+            <div className="grid gap-4 py-4">
+              <div className="flex items-center gap-4">
+                <Avatar className="h-12 w-12">
+                    <AvatarFallback>{selectedSale.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div>
+                  <p className="font-medium">{selectedSale.name}</p>
+                  <p className="text-sm text-muted-foreground">{selectedSale.email}</p>
+                </div>
+                <div className="ml-auto font-medium">{selectedSale.amount}</div>
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Close</Button>
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </>
   )
 }
