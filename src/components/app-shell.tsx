@@ -35,7 +35,7 @@ import {
   IndianRupee,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { ThemeToggle } from './theme-toggle'
 
 const navItems = [
   { href: '/', icon: Home, label: 'Dashboard' },
@@ -118,6 +118,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               className="w-full rounded-lg bg-card pl-8 md:w-[200px] lg:w-[320px]"
             />
           </div>
+          <ThemeToggle />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
@@ -125,9 +126,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 size="icon"
                 className="overflow-hidden rounded-full"
               >
-                <Avatar>
-                  <AvatarFallback>AD</AvatarFallback>
-                </Avatar>
+                AD
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
