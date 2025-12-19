@@ -139,7 +139,6 @@ export default function DashboardPage() {
               {recentSalesData.map((sale, index) => (
                 <div key={index} className="flex items-center">
                   <Avatar className="h-9 w-9">
-                    <AvatarImage src={sale.avatar.url} alt="Avatar" data-ai-hint={sale.avatar.hint} />
                     <AvatarFallback>{sale.name.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <div className="ml-4 space-y-1">

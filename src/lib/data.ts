@@ -47,28 +47,26 @@ export type User = {
   email: string;
   role: 'Administrator' | 'Editor' | 'Viewer';
   lastLogin: string;
-  avatar: { url: string; hint: string };
 };
 
 export const users: User[] = [
-  { id: 'USR001', name: 'Admin User', email: 'admin@example.com', role: 'Administrator', lastLogin: '2023-10-26 10:00 AM', avatar: findImage('user1-avatar', 'u1') },
-  { id: 'USR002', name: 'Editor User', email: 'editor@example.com', role: 'Editor', lastLogin: '2023-10-26 09:30 AM', avatar: findImage('user2-avatar', 'u2') },
-  { id: 'USR003', name: 'Viewer User', email: 'viewer@example.com', role: 'Viewer', lastLogin: '2023-10-25 02:15 PM', avatar: findImage('user3-avatar', 'u3') },
-  { id: 'USR004', name: 'Jane Doe', email: 'jane.doe@example.com', role: 'Editor', lastLogin: '2023-10-24 11:00 AM', avatar: findImage('user4-avatar', 'u4') },
-  { id: 'USR005', name: 'Sam Wilson', email: 'sam.wilson@example.com', role: 'Viewer', lastLogin: '2023-10-26 11:45 AM', avatar: findImage('user5-avatar', 'u5') },
+  { id: 'USR001', name: 'Admin User', email: 'admin@example.com', role: 'Administrator', lastLogin: '2023-10-26 10:00 AM' },
+  { id: 'USR002', name: 'Editor User', email: 'editor@example.com', role: 'Editor', lastLogin: '2023-10-26 09:30 AM' },
+  { id: 'USR003', name: 'Viewer User', email: 'viewer@example.com', role: 'Viewer', lastLogin: '2023-10-25 02:15 PM' },
+  { id: 'USR004', name: 'Jane Doe', email: 'jane.doe@example.com', role: 'Editor', lastLogin: '2023-10-24 11:00 AM' },
+  { id: 'USR005', name: 'Sam Wilson', email: 'sam.wilson@example.com', role: 'Viewer', lastLogin: '2023-10-26 11:45 AM' },
 ];
 
 export type RecentSale = {
   name: string;
   email: string;
   amount: string;
-  avatar: { url: string; hint: string };
 }
 
 export const recentSales: RecentSale[] = [
-  { name: 'Olivia Martin', email: 'olivia.martin@email.com', amount: '+$1,999.00', avatar: findImage('sale1-avatar', 's1') },
-  { name: 'Jackson Lee', email: 'jackson.lee@email.com', amount: '+$39.00', avatar: findImage('sale2-avatar', 's2') },
-  { name: 'Isabella Nguyen', email: 'isabella.nguyen@email.com', amount: '+$299.00', avatar: findImage('sale3-avatar', 's3') },
-  { name: 'William Kim', email: 'will@email.com', amount: '+$99.00', avatar: findImage('sale4-avatar', 's4') },
-  { name: 'Sofia Davis', email: 'sofia.davis@email.com', amount: '+$39.00', avatar: findImage('sale5-avatar', 's5') },
+  { name: 'Olivia Martin', email: 'olivia.martin@email.com', amount: '+$1,999.00' },
+  { name: 'Jackson Lee', email: 'jackson.lee@email.com', amount: '+$39.00' },
+  { name: 'Isabella Nguyen', email: 'isabella.nguyen@email.com', amount: '+$299.00' },
+  { name: 'William Kim', email: 'will@email.com', amount: '+$99.00' },
+  { name: 'Sofia Davis', email: 'sofia.davis@email.com', amount: '+$39.00' },
 ];

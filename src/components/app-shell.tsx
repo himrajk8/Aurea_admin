@@ -35,7 +35,6 @@ import {
   LogOut,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import { PlaceHolderImages } from '@/lib/placeholder-images'
 
 const navItems = [
   { href: '/', icon: Home, label: 'Dashboard' },
@@ -46,7 +45,6 @@ const navItems = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const adminAvatar = PlaceHolderImages.find(img => img.id === 'admin-avatar');
 
   return (
     <>
@@ -127,7 +125,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 className="overflow-hidden rounded-full"
               >
                 <Avatar>
-                  {adminAvatar && <AvatarImage src={adminAvatar.imageUrl} alt="Admin" data-ai-hint={adminAvatar.imageHint} />}
                   <AvatarFallback>AD</AvatarFallback>
                 </Avatar>
               </Button>
