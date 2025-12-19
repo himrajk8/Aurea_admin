@@ -9,8 +9,6 @@ import {
 } from "@/components/ui/card"
 import {
   IndianRupee,
-  Users,
-  CreditCard,
   Activity,
 } from "lucide-react"
 import {
@@ -23,22 +21,18 @@ import type { ChartConfig } from "@/components/ui/chart"
 import { recentSales as recentSalesData } from "@/lib/data";
 
 const chartData = [
-  { month: "January", desktop: 186, mobile: 80 },
-  { month: "February", desktop: 305, mobile: 200 },
-  { month: "March", desktop: 237, mobile: 120 },
-  { month: "April", desktop: 73, mobile: 190 },
-  { month: "May", desktop: 209, mobile: 130 },
-  { month: "June", desktop: 214, mobile: 140 },
+  { month: "January", sales: 45231 },
+  { month: "February", sales: 51241 },
+  { month: "March", sales: 60123 },
+  { month: "April", sales: 48912 },
+  { month: "May", sales: 72341 },
+  { month: "June", sales: 81231 },
 ]
 
 const chartConfig = {
-  desktop: {
-    label: "Desktop",
+  sales: {
+    label: "Sales (₹)",
     color: "hsl(var(--chart-1))",
-  },
-  mobile: {
-    label: "Mobile",
-    color: "hsl(var(--chart-2))",
   },
 } satisfies ChartConfig
 
@@ -88,7 +82,8 @@ export default function DashboardPage() {
       <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <CardHeader>
-            <CardTitle>Overview</CardTitle>
+            <CardTitle>Sales Overview</CardTitle>
+            <CardDescription>An overview of your monthly sales revenue.</CardDescription>
           </CardHeader>
           <CardContent className="pl-2">
             <ChartContainer config={chartConfig} className="h-[300px] w-full">
@@ -101,13 +96,21 @@ export default function DashboardPage() {
                   axisLine={false}
                   tickFormatter={(value) => value.slice(0, 3)}
                 />
-                <YAxis />
+                <YAxis 
+                  stroke="#888888"
+                  fontSize={12}
+                  tickLine={false}
+                  axisLine={false}
+                  tickFormatter={(value) => `₹${value / 1000}K`}
+                />
                 <ChartTooltip
                   cursor={false}
-                  content={<ChartTooltipContent indicator="dot" />}
+                  content={<ChartTooltipContent 
+                    indicator="dot" 
+                    formatter={(value) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(value as number)}
+                  />}
                 />
-                <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
-                <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+                <Bar dataKey="sales" fill="var(--color-sales)" radius={4} />
               </BarChart>
             </ChartContainer>
           </CardContent>
