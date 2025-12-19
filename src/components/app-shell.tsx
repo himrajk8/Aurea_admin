@@ -101,7 +101,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </SidebarContent>
       </Sidebar>
       <div className="flex flex-col">
-        <header className="flex h-14 items-center gap-4 border-b bg-background px-4 lg:h-[60px] lg:px-6">
+        <header className="flex h-14 shrink-0 items-center gap-4 border-b bg-background px-4 lg:h-[60px] lg:px-6">
           <SidebarTrigger className="md:hidden" />
           <div className="w-full flex-1">
             <form>
@@ -139,9 +139,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </DropdownMenuContent>
           </DropdownMenu>
         </header>
-        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 overflow-auto">
-          {children}
-        </main>
+        <div className="flex flex-1 flex-col overflow-hidden">
+            <main className="flex-1 overflow-auto p-4 lg:p-6">
+                <div className="flex flex-col gap-4">
+                    {children}
+                </div>
+            </main>
+        </div>
         <footer className="border-t bg-background p-4 text-center text-sm text-muted-foreground">
           © 2024 Admin Inc. All rights reserved.
         </footer>
