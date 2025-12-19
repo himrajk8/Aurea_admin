@@ -142,6 +142,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 overflow-auto">
           {children}
         </main>
+        <footer className="border-t bg-background p-4 text-center text-sm text-muted-foreground">
+          © 2024 Admin Inc. All rights reserved.
+        </footer>
       </div>
     </div>
   )
