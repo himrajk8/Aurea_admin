@@ -32,7 +32,6 @@ import {
   Search,
   Settings,
   LogOut,
-  IndianRupee,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { ThemeToggle } from './theme-toggle'
@@ -142,7 +141,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </DropdownMenuContent>
           </DropdownMenu>
         </header>
-        <main className="flex flex-1 flex-col gap-4 p-4 sm:px-6 sm:py-0 md:gap-8">
+        <main className="flex flex-1 flex-col gap-4 p-4 sm:px-6 md:gap-8">
           {children}
         </main>
       </SidebarInset>
