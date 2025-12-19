@@ -27,6 +27,7 @@ import {
   DialogTitle,
   DialogFooter,
   DialogClose,
+  DialogDescription,
 } from "@/components/ui/dialog"
 import {
   Select,
@@ -37,6 +38,8 @@ import {
 } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { MoreHorizontal, PlusCircle } from "lucide-react"
 import { users as initialUsers, User } from "@/lib/data"
 import { useToast } from "@/hooks/use-toast"
@@ -47,12 +50,20 @@ const roleVariantMap: Record<User['role'], "default" | "secondary" | "outline"> 
   'Viewer': 'outline',
 }
 
+const defaultNewUser: Omit<User, 'id' | 'lastLogin'> = {
+  name: '',
+  email: '',
+  role: 'Viewer'
+}
+
 export default function UsersPage() {
   const { toast } = useToast()
   const [users, setUsers] = useState<User[]>(initialUsers)
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
+  const [isAddUserDialogOpen, setIsAddUserDialogOpen] = useState(false)
   const [selectedUser, setSelectedUser] = useState<User | null>(null)
   const [selectedRole, setSelectedRole] = useState<User['role'] | ''>('')
+  const [newUserData, setNewUserData] = useState(defaultNewUser)
 
   const handleEditClick = (user: User) => {
     setSelectedUser(user)
@@ -76,6 +87,29 @@ export default function UsersPage() {
     }
   }
 
+  const handleAddUser = () => {
+    if (newUserData.name && newUserData.email) {
+      const newUser: User = {
+        id: `USR00${users.length + 1}`,
+        ...newUserData,
+        lastLogin: 'Never',
+      }
+      setUsers([...users, newUser])
+      setIsAddUserDialogOpen(false)
+      setNewUserData(defaultNewUser)
+      toast({
+        title: 'User Added',
+        description: `${newUser.name} has been added successfully.`,
+      })
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Validation Error',
+        description: 'Please fill out all fields.',
+      })
+    }
+  }
+
   const handleActionClick = (action: string) => {
     toast({
       title: "Coming Soon!",
@@ -93,7 +127,7 @@ export default function UsersPage() {
               Manage users and their roles.
             </p>
           </div>
-          <Button size="sm" className="ml-auto gap-1" onClick={() => handleActionClick('Add User')}>
+          <Button size="sm" className="ml-auto gap-1" onClick={() => setIsAddUserDialogOpen(true)}>
             <PlusCircle className="h-4 w-4" />
             Add User
           </Button>
@@ -150,6 +184,7 @@ export default function UsersPage() {
         </Card>
       </div>
 
+      {/* Edit Role Dialog */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
         <DialogContent>
           <DialogHeader>
@@ -172,6 +207,67 @@ export default function UsersPage() {
               <Button variant="outline">Cancel</Button>
             </DialogClose>
             <Button onClick={handleSaveChanges}>Save Changes</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      
+      {/* Add User Dialog */}
+      <Dialog open={isAddUserDialogOpen} onOpenChange={setIsAddUserDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Add New User</DialogTitle>
+            <DialogDescription>
+              Enter the details for the new user.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="name" className="text-right">
+                Name
+              </Label>
+              <Input
+                id="name"
+                value={newUserData.name}
+                onChange={(e) => setNewUserData({ ...newUserData, name: e.target.value })}
+                className="col-span-3"
+              />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="email" className="text-right">
+                Email
+              </Label>
+              <Input
+                id="email"
+                type="email"
+                value={newUserData.email}
+                onChange={(e) => setNewUserData({ ...newUserData, email: e.target.value })}
+                className="col-span-3"
+              />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="role" className="text-right">
+                Role
+              </Label>
+              <Select 
+                onValueChange={(value: User['role']) => setNewUserData({ ...newUserData, role: value })} 
+                defaultValue={newUserData.role}
+              >
+                <SelectTrigger className="col-span-3">
+                  <SelectValue placeholder="Select a role" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Administrator">Administrator</SelectItem>
+                  <SelectItem value="Editor">Editor</SelectItem>
+                  <SelectItem value="Viewer">Viewer</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button onClick={handleAddUser}>Add User</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
