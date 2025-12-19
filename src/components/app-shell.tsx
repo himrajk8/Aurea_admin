@@ -107,10 +107,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </Sidebar>
 
       <SidebarInset>
-        <main className="flex flex-1 flex-col gap-4 p-4 sm:px-6 md:gap-8 mt-4">
+        <main className="flex flex-1 flex-col gap-4 p-4 sm:px-6 md:gap-8 mt-4 mb-14">
           {children}
         </main>
-        <header className="sticky bottom-0 z-30 flex h-14 items-center gap-4 border-t bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+        <header className="fixed bottom-0 z-30 flex h-14 items-center gap-4 border-t bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6 sm:bottom-0 sm:left-0 sm:right-0 sm:flex sm:h-14 sm:items-center sm:gap-4 sm:border-t sm:bg-background sm:px-4">
           <SidebarTrigger className="sm:hidden" />
           <div className="relative ml-auto flex-1 md:grow-0">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
