@@ -105,6 +105,26 @@ export default function OrdersPage() {
       description: `The "${action}" functionality is not yet implemented.`,
     })
   }
+  
+  const OrderActions = ({ order }: { order: Order }) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button aria-haspopup="true" size="icon" variant="ghost">
+          <MoreHorizontal className="h-4 w-4" />
+          <span className="sr-only">Toggle menu</span>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+        <DropdownMenuItem onClick={() => handleViewDetailsClick(order)}>View Details</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => handleUpdateStatusClick(order)}>Update Status</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem className="text-destructive" onClick={() => handleActionClick('Cancel Order')}>
+          Cancel Order
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
 
   return (
     <>
@@ -116,55 +136,73 @@ export default function OrdersPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Order ID</TableHead>
-                <TableHead>Customer</TableHead>
-                <TableHead>Date</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Total</TableHead>
-                <TableHead>
-                  <span className="sr-only">Actions</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {filteredOrders.map((order) => (
-                <TableRow key={order.id}>
-                  <TableCell className="font-medium">{order.id}</TableCell>
-                  <TableCell>
-                    <div className="font-medium">{order.customer.name}</div>
-                    <div className="text-sm text-muted-foreground">{order.customer.email}</div>
-                  </TableCell>
-                  <TableCell>{order.date}</TableCell>
-                  <TableCell>
+          {/* Mobile View */}
+          <div className="md:hidden">
+            {filteredOrders.map((order) => (
+              <Card key={order.id} className="mb-4">
+                <CardHeader>
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <CardTitle className="text-lg">{order.customer.name}</CardTitle>
+                      <CardDescription>{order.id}</CardDescription>
+                    </div>
+                    <OrderActions order={order} />
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-muted-foreground">Status</span>
                     <Badge variant={statusVariantMap[order.status]} className={statusVariantMap[order.status] === 'default' ? 'bg-primary text-primary-foreground' : ''}>{order.status}</Badge>
-                  </TableCell>
-                  <TableCell className="text-right">₹{order.total.toFixed(2)}</TableCell>
-                  <TableCell>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button aria-haspopup="true" size="icon" variant="ghost">
-                          <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Toggle menu</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                        <DropdownMenuItem onClick={() => handleViewDetailsClick(order)}>View Details</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleUpdateStatusClick(order)}>Update Status</DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem className="text-destructive" onClick={() => handleActionClick('Cancel Order')}>
-                          Cancel Order
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
+                  </div>
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-muted-foreground">Date</span>
+                    <span>{order.date}</span>
+                  </div>
+                  <div className="flex justify-between items-center font-semibold">
+                    <span className="text-muted-foreground">Total</span>
+                    <span>₹{order.total.toFixed(2)}</span>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Desktop View */}
+          <div className="hidden md:block">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Order ID</TableHead>
+                  <TableHead>Customer</TableHead>
+                  <TableHead>Date</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Total</TableHead>
+                  <TableHead>
+                    <span className="sr-only">Actions</span>
+                  </TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {filteredOrders.map((order) => (
+                  <TableRow key={order.id}>
+                    <TableCell className="font-medium">{order.id}</TableCell>
+                    <TableCell>
+                      <div className="font-medium">{order.customer.name}</div>
+                      <div className="text-sm text-muted-foreground">{order.customer.email}</div>
+                    </TableCell>
+                    <TableCell>{order.date}</TableCell>
+                    <TableCell>
+                      <Badge variant={statusVariantMap[order.status]} className={statusVariantMap[order.status] === 'default' ? 'bg-primary text-primary-foreground' : ''}>{order.status}</Badge>
+                    </TableCell>
+                    <TableCell className="text-right">₹{order.total.toFixed(2)}</TableCell>
+                    <TableCell>
+                      <OrderActions order={order} />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
         </CardContent>
       </Card>
 
@@ -174,7 +212,7 @@ export default function OrdersPage() {
           <DialogHeader>
             <DialogTitle>Update Status for Order {selectedOrder?.id}</DialogTitle>
             <DialogDescription>
-              Select a new status for the order.
+              Select a new status for the order. This action cannot be undone.
             </DialogDescription>
           </DialogHeader>
           <div className="py-4">
@@ -262,3 +300,5 @@ export default function OrdersPage() {
     </>
   )
 }
+
+    
