@@ -82,7 +82,7 @@ export default function ProductsPage() {
                     <Badge variant={statusVariantMap[product.status]} className={statusVariantMap[product.status] === 'default' ? 'bg-primary text-primary-foreground' : ''}>{product.status}</Badge>
                   </TableCell>
                   <TableCell className="hidden md:table-cell">
-                    ${product.price.toFixed(2)}
+                    ₹{product.price.toFixed(2)}
                   </TableCell>
                   <TableCell className="hidden md:table-cell">
                     {product.stock}

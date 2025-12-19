@@ -68,7 +68,7 @@ export default function OrdersPage() {
                 <TableCell>
                   <Badge variant={statusVariantMap[order.status]} className={statusVariantMap[order.status] === 'default' ? 'bg-primary text-primary-foreground' : ''}>{order.status}</Badge>
                 </TableCell>
-                <TableCell className="text-right">${order.total.toFixed(2)}</TableCell>
+                <TableCell className="text-right">₹{order.total.toFixed(2)}</TableCell>
                 <TableCell>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
