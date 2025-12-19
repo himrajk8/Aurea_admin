@@ -34,6 +34,7 @@ import {
 import { Badge } from '@/components/ui/badge'
 import { ThemeToggle } from './theme-toggle'
 import { useSearch } from '@/context/SearchContext';
+import { useToast } from '@/hooks/use-toast';
 
 const navItems = [
   { href: '/', icon: Home, label: 'Dashboard' },
@@ -46,12 +47,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const { searchQuery, setSearchQuery } = useSearch();
   const { toggleSidebar } = useSidebar();
+  const { toast } = useToast();
+
+  const handleLogout = () => {
+    toast({
+      title: 'Coming Soon!',
+      description: 'Logout functionality is not yet implemented.',
+    });
+  };
 
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
       <Sidebar className="hidden border-r bg-sidebar text-sidebar-foreground md:block">
         <SidebarHeader className="p-4">
-          <Link href="/" className="flex items-center gap-2 text-xl font-semibold">
+          <button onClick={toggleSidebar} className="flex items-center gap-2 text-xl font-semibold">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -65,7 +74,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
             </svg>
             <span>Admin</span>
-          </Link>
+          </button>
         </SidebarHeader>
         <SidebarContent className="p-2">
           <SidebarMenu>
@@ -123,7 +132,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>My Account</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>
+              <DropdownMenuItem onClick={handleLogout}>
                 <LogOut className="mr-2 h-4 w-4" />
                 Logout
               </DropdownMenuItem>
