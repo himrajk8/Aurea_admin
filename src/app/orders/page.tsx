@@ -31,6 +31,7 @@ import {
   DialogTitle,
   DialogFooter,
   DialogClose,
+  DialogDescription,
 } from "@/components/ui/dialog"
 import {
   Select,
@@ -41,10 +42,12 @@ import {
 } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
 import { MoreHorizontal } from "lucide-react"
 import { orders as initialOrders, Order } from "@/lib/data"
 import { useSearch } from "@/context/SearchContext"
 import { useToast } from "@/hooks/use-toast"
+import Image from "next/image"
 
 const statusVariantMap: Record<Order['status'], "default" | "secondary" | "outline" | "destructive"> = {
   'Pending': 'secondary',
@@ -58,6 +61,7 @@ export default function OrdersPage() {
   const { toast } = useToast()
   const [orders, setOrders] = useState<Order[]>(initialOrders)
   const [isUpdateStatusDialogOpen, setIsUpdateStatusDialogOpen] = useState(false)
+  const [isViewDetailsDialogOpen, setIsViewDetailsDialogOpen] = useState(false)
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null)
   const [selectedStatus, setSelectedStatus] = useState<Order['status'] | ''>('')
 
@@ -71,6 +75,11 @@ export default function OrdersPage() {
     setSelectedOrder(order)
     setSelectedStatus(order.status)
     setIsUpdateStatusDialogOpen(true)
+  }
+
+  const handleViewDetailsClick = (order: Order) => {
+    setSelectedOrder(order)
+    setIsViewDetailsDialogOpen(true)
   }
 
   const handleStatusChange = (status: Order['status']) => {
@@ -142,7 +151,7 @@ export default function OrdersPage() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                        <DropdownMenuItem onClick={() => handleActionClick('View Details')}>View Details</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleViewDetailsClick(order)}>View Details</DropdownMenuItem>
                         <DropdownMenuItem onClick={() => handleUpdateStatusClick(order)}>Update Status</DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem className="text-destructive" onClick={() => handleActionClick('Cancel Order')}>
@@ -182,6 +191,67 @@ export default function OrdersPage() {
               <Button variant="outline">Cancel</Button>
             </DialogClose>
             <Button onClick={handleSaveChanges}>Save Changes</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      
+      {/* View Details Dialog */}
+      <Dialog open={isViewDetailsDialogOpen} onOpenChange={setIsViewDetailsDialogOpen}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Order Details</DialogTitle>
+            <DialogDescription>
+              Order ID: {selectedOrder?.id}
+            </DialogDescription>
+          </DialogHeader>
+          {selectedOrder && (
+            <div className="grid gap-4 py-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <h3 className="font-semibold">Customer</h3>
+                  <p>{selectedOrder.customer.name}</p>
+                  <p className="text-sm text-muted-foreground">{selectedOrder.customer.email}</p>
+                </div>
+                <div>
+                  <h3 className="font-semibold">Order Info</h3>
+                  <p>Date: {selectedOrder.date}</p>
+                  <p>Status: <Badge variant={statusVariantMap[selectedOrder.status]} className={statusVariantMap[selectedOrder.status] === 'default' ? 'bg-primary text-primary-foreground' : ''}>{selectedOrder.status}</Badge></p>
+                </div>
+              </div>
+              <Separator />
+              <div>
+                <h3 className="font-semibold mb-2">Products</h3>
+                <div className="space-y-4">
+                  {selectedOrder.products.map((product) => (
+                    <div key={product.id} className="flex items-center gap-4">
+                      <Image
+                        alt={product.name}
+                        className="aspect-square rounded-md object-cover"
+                        height="64"
+                        src={product.image.url}
+                        width="64"
+                        data-ai-hint={product.image.hint}
+                      />
+                      <div className="flex-1">
+                        <p className="font-medium">{product.name}</p>
+                        <p className="text-sm text-muted-foreground">Qty: {product.quantity}</p>
+                      </div>
+                      <p>₹{(product.price * product.quantity).toFixed(2)}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <Separator />
+              <div className="flex justify-end items-center">
+                <h3 className="font-semibold mr-2">Total:</h3>
+                <p className="text-lg font-bold">₹{selectedOrder.total.toFixed(2)}</p>
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Close</Button>
+            </DialogClose>
           </DialogFooter>
         </DialogContent>
       </Dialog>
