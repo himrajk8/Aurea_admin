@@ -1,3 +1,4 @@
+
 'use client'
 
 import React, { useEffect, useState } from 'react'
@@ -13,6 +14,8 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   useSidebar,
+  Sheet,
+  SheetContent,
 } from '@/components/ui/sidebar'
 
 import {
@@ -40,6 +43,7 @@ import {
 import { ThemeToggle } from './theme-toggle'
 import { useSearch } from '@/context/SearchContext'
 import { useToast } from '@/hooks/use-toast'
+import { useIsMobile } from '@/hooks/use-mobile'
 
 const navItems = [
   { href: '/', icon: Home, label: 'Dashboard' },
@@ -53,14 +57,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const pathname = usePathname()
   const { searchQuery, setSearchQuery } = useSearch()
-  const { toggleSidebar } = useSidebar()
+  const { toggleSidebar, openMobile, setOpenMobile } = useSidebar()
   const { toast } = useToast()
+  const isMobile = useIsMobile()
 
   useEffect(() => {
     setMounted(true)
   }, [])
-
-  if (!mounted) return null   // 🔑 hydration fix
 
   const handleLogout = () => {
     toast({
@@ -69,12 +72,67 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     })
   }
 
-  return (
-    <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
-      
-      {/* Sidebar */}
-      <Sidebar className="hidden border-r bg-sidebar text-sidebar-foreground md:block">
-        <SidebarHeader className="p-4">
+  const handleNavLinkClick = () => {
+    if (isMobile) {
+      setOpenMobile(false)
+    }
+  }
+  
+  if (!mounted) return null   // 🔑 hydration fix
+
+  const desktopSidebar = (
+    <Sidebar className="hidden border-r bg-sidebar text-sidebar-foreground md:block">
+      <SidebarHeader className="p-4">
+        <button
+          onClick={toggleSidebar}
+          className="flex items-center gap-2 text-xl font-semibold"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-6 w-6 text-primary"
+          >
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+          <span>Admin</span>
+        </button>
+      </SidebarHeader>
+
+      <SidebarContent className="p-2">
+        <SidebarMenu>
+          {navItems.map((item) => (
+            <SidebarMenuItem key={item.label}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === item.href}
+                tooltip={item.label}
+              >
+                <Link href={item.href}>
+                  <item.icon />
+                  <span>{item.label}</span>
+                  {item.badge && (
+                    <Badge variant="secondary" className="ml-auto">
+                      {item.badge}
+                    </Badge>
+                  )}
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarContent>
+    </Sidebar>
+  );
+
+  const mobileSidebar = (
+    <Sheet open={openMobile} onOpenChange={setOpenMobile}>
+        <SheetContent side="left" className="bg-sidebar text-sidebar-foreground p-0 w-72" hideClose>
+             <SidebarHeader className="p-4">
           <button
             onClick={toggleSidebar}
             className="flex items-center gap-2 text-xl font-semibold"
@@ -103,6 +161,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   asChild
                   isActive={pathname === item.href}
                   tooltip={item.label}
+                  onClick={handleNavLinkClick}
                 >
                   <Link href={item.href}>
                     <item.icon />
@@ -118,7 +177,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ))}
           </SidebarMenu>
         </SidebarContent>
-      </Sidebar>
+        </SheetContent>
+    </Sheet>
+  );
+
+  return (
+    <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
+      
+      {/* Sidebar */}
+      {isMobile ? mobileSidebar : desktopSidebar}
+
 
       {/* Main */}
       <div className="flex flex-col">
