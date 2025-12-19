@@ -120,7 +120,7 @@ export default function UsersPage() {
   return (
     <>
       <div className="flex flex-col gap-4">
-        <div className="flex items-center">
+        <div className="flex items-center gap-4">
           <div className="flex-1">
             <h1 className="font-semibold text-lg md:text-2xl">Users</h1>
             <p className="text-sm text-muted-foreground">

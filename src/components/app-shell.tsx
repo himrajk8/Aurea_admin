@@ -49,7 +49,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
-      <Sidebar collapsible="none" className="hidden border-r bg-sidebar text-sidebar-foreground md:block">
+      <Sidebar className="hidden border-r bg-sidebar text-sidebar-foreground md:block">
         <SidebarHeader className="p-4">
           <Link href="/" className="flex items-center gap-2 text-xl font-semibold">
             <svg
