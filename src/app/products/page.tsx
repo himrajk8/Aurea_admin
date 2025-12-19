@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import Image from "next/image"
 import {
   Card,
@@ -67,6 +67,9 @@ export default function ProductsPage() {
   const [newProductData, setNewProductData] = useState(defaultNewProduct)
   const { searchQuery } = useSearch();
 
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null)
+
   const handleAddProduct = () => {
     if (newProductData.name && newProductData.price > 0) {
       const newProduct: Product = {
@@ -89,6 +92,32 @@ export default function ProductsPage() {
       })
     }
   }
+
+  const handleEditClick = (product: Product) => {
+    setEditingProduct(product);
+    setIsEditDialogOpen(true);
+  };
+  
+  const handleUpdateProduct = () => {
+    if (editingProduct) {
+      if (!editingProduct.name || editingProduct.price <= 0) {
+        toast({
+          variant: 'destructive',
+          title: 'Validation Error',
+          description: 'Name and Price fields are required.',
+        });
+        return;
+      }
+
+      setProducts(products.map(p => p.id === editingProduct.id ? editingProduct : p));
+      toast({
+        title: 'Product Updated',
+        description: `${editingProduct.name} has been updated successfully.`,
+      });
+      setIsEditDialogOpen(false);
+      setEditingProduct(null);
+    }
+  };
 
   const handleActionClick = (action: string) => {
     toast({
@@ -168,7 +197,7 @@ export default function ProductsPage() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                          <DropdownMenuItem onClick={() => handleActionClick('Edit')}>Edit</DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => handleEditClick(product)}>Edit</DropdownMenuItem>
                           <DropdownMenuItem className="text-destructive" onClick={() => handleActionClick('Delete')}>Delete</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -255,6 +284,81 @@ export default function ProductsPage() {
               <Button variant="outline">Cancel</Button>
             </DialogClose>
             <Button onClick={handleAddProduct}>Add Product</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Edit Product Dialog */}
+      <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit Product</DialogTitle>
+            <DialogDescription>
+              Update the details for {editingProduct?.name}.
+            </DialogDescription>
+          </DialogHeader>
+          {editingProduct && (
+            <div className="grid gap-4 py-4">
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="edit-name" className="text-right">
+                  Name
+                </Label>
+                <Input
+                  id="edit-name"
+                  value={editingProduct.name}
+                  onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
+                  className="col-span-3"
+                />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="edit-price" className="text-right">
+                  Price
+                </Label>
+                <Input
+                  id="edit-price"
+                  type="number"
+                  value={editingProduct.price}
+                  onChange={(e) => setEditingProduct({ ...editingProduct, price: parseFloat(e.target.value) || 0 })}
+                  className="col-span-3"
+                />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="edit-stock" className="text-right">
+                  Stock
+                </Label>
+                <Input
+                  id="edit-stock"
+                  type="number"
+                  value={editingProduct.stock}
+                  onChange={(e) => setEditingProduct({ ...editingProduct, stock: parseInt(e.target.value) || 0 })}
+                  className="col-span-3"
+                />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="edit-status" className="text-right">
+                  Status
+                </Label>
+                <Select
+                  onValueChange={(value: Product['status']) => setEditingProduct({ ...editingProduct, status: value })}
+                  defaultValue={editingProduct.status}
+                >
+                  <SelectTrigger className="col-span-3">
+                    <SelectValue placeholder="Select a status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="In Stock">In Stock</SelectItem>
+                    <SelectItem value="Low Stock">Low Stock</SelectItem>
+                    <SelectItem value="Out of Stock">Out of Stock</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button onClick={handleUpdateProduct}>Save Changes</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
