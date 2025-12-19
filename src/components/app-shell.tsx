@@ -45,7 +45,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
-      <Sidebar collapsible="none" className="hidden md:block">
+      <Sidebar collapsible="none" className="hidden border-r bg-sidebar text-sidebar-foreground md:block">
         <SidebarHeader className="p-4">
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" className="shrink-0 text-primary" asChild>
@@ -65,7 +65,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <span className="sr-only">Admin</span>
               </Link>
             </Button>
-            <h1 className="text-xl font-semibold text-sidebar-foreground">Admin</h1>
+            <h1 className="text-xl font-semibold">Admin</h1>
           </div>
         </SidebarHeader>
         <SidebarContent className="p-2">
