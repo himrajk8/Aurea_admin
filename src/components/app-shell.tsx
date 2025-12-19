@@ -14,7 +14,6 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,8 +32,10 @@ import {
   Search,
   Settings,
   LogOut,
+  IndianRupee,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 
 const navItems = [
   { href: '/', icon: Home, label: 'Dashboard' },
@@ -65,10 +66,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
                 </svg>
-                <span className="sr-only">AdminPro</span>
+                <span className="sr-only">Admin</span>
               </Link>
             </Button>
-            <h1 className="text-xl font-semibold text-sidebar-foreground">AdminPro</h1>
+            <h1 className="text-xl font-semibold text-sidebar-foreground">Admin</h1>
           </div>
         </SidebarHeader>
         <SidebarContent className="p-2">

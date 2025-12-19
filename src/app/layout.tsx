@@ -5,7 +5,7 @@ import { AppShell } from '@/components/app-shell'
 import { SidebarProvider } from '@/components/ui/sidebar';
 
 export const metadata: Metadata = {
-  title: 'AdminPro',
+  title: 'Admin',
   description: 'A professional e-commerce admin dashboard for managing an online store.',
 };
 
