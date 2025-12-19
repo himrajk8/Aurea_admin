@@ -11,6 +11,7 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  useSidebar,
 } from '@/components/ui/sidebar'
 import {
   DropdownMenu,
@@ -44,14 +45,14 @@ const navItems = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const { searchQuery, setSearchQuery } = useSearch();
+  const { toggleSidebar } = useSidebar();
 
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
       <Sidebar collapsible="none" className="hidden border-r bg-sidebar text-sidebar-foreground md:block">
         <SidebarHeader className="p-4">
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="shrink-0 text-primary" asChild>
-              <Link href="/">
+            <Button variant="ghost" size="icon" className="shrink-0 text-primary" onClick={toggleSidebar}>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
@@ -65,7 +66,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
                 </svg>
                 <span className="sr-only">Admin</span>
-              </Link>
             </Button>
             <h1 className="text-xl font-semibold">Admin</h1>
           </div>
