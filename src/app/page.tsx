@@ -87,7 +87,7 @@ export default function DashboardPage() {
     if (isMobile) {
       return (
         <div className="flex items-center gap-4">
-          <Avatar className="h-9 w-9">
+          <Avatar className="h-9 w-9 border">
              <AvatarFallback>{sale.name.charAt(0)}</AvatarFallback>
           </Avatar>
           <div className="grid gap-0.5">
@@ -114,7 +114,7 @@ export default function DashboardPage() {
 
     return (
       <div className="flex items-center gap-4">
-        <Avatar className="h-9 w-9">
+        <Avatar className="h-9 w-9 border">
             <AvatarFallback>{sale.name.charAt(0)}</AvatarFallback>
         </Avatar>
         <div className="grid gap-0.5">
@@ -256,7 +256,7 @@ export default function DashboardPage() {
           {selectedSale && (
             <div className="grid gap-4 py-4">
               <div className="flex items-center gap-4">
-                <Avatar className="h-12 w-12">
+                <Avatar className="h-12 w-12 border">
                     <AvatarFallback>{selectedSale.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div>
