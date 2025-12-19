@@ -73,7 +73,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             >
               <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
             </svg>
-            <span>AdminPro</span>
+            <span>Admin</span>
           </button>
         </SidebarHeader>
         <SidebarContent className="p-2">
@@ -139,14 +139,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </DropdownMenuContent>
           </DropdownMenu>
         </header>
-        <main className="flex-1 overflow-auto p-4 lg:p-6">
-          <div className="flex flex-col gap-4">
-            {children}
-          </div>
-        </main>
-        <footer className="border-t bg-background p-4 text-center text-sm text-muted-foreground">
-          © 2024 AdminPro Inc. All rights reserved.
-        </footer>
+        <div className="flex flex-1 flex-col overflow-auto">
+            <main className="flex-1 p-4 lg:p-6">
+                <div className="flex flex-col gap-4">
+                    {children}
+                </div>
+            </main>
+            <footer className="border-t bg-background p-4 text-center text-sm text-muted-foreground">
+              © 2024 AdminPro Inc. All rights reserved.
+            </footer>
+        </div>
       </div>
     </div>
   )
