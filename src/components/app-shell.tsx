@@ -1,3 +1,4 @@
+
 'use client'
 
 import React from 'react';
@@ -73,7 +74,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             >
               <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
             </svg>
-            <span>Admin</span>
+            <span>AdminPro</span>
           </button>
         </SidebarHeader>
         <SidebarContent className="p-2">
