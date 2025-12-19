@@ -7,7 +7,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
   IndianRupee,
   Users,
@@ -138,9 +137,6 @@ export default function DashboardPage() {
             <div className="space-y-8">
               {recentSalesData.map((sale, index) => (
                 <div key={index} className="flex items-center">
-                  <Avatar className="h-9 w-9">
-                    <AvatarFallback>{sale.name.charAt(0)}</AvatarFallback>
-                  </Avatar>
                   <div className="ml-4 space-y-1">
                     <p className="text-sm font-medium leading-none">{sale.name}</p>
                     <p className="text-sm text-muted-foreground">
