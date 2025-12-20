@@ -1,7 +1,6 @@
 
 
 import { PlaceHolderImages } from './placeholder-images';
-import type { Order } from './data';
 
 const findImage = (id: string, fallbackSeed: string) => {
   const image = PlaceHolderImages.find((img) => img.id === id);
@@ -89,6 +88,110 @@ export const orders: Order[] = [
     total: 629.98,
     products: [
       { ...products[2], quantity: 1 },
+      { ...products[4], quantity: 1 }
+    ]
+  },
+  { 
+    id: 'ORD006', 
+    customer: { name: 'Anjali Desai', email: 'anjali.desai@example.com' }, 
+    date: '2023-07-15', 
+    status: 'Delivered', 
+    total: 199.99,
+    products: [
+      { ...products[0], quantity: 1 }
+    ]
+  },
+  { 
+    id: 'ORD007', 
+    customer: { name: 'Sanjay Verma', email: 'sanjay.verma@example.com' }, 
+    date: '2023-07-20', 
+    status: 'Delivered', 
+    total: 339.98,
+    products: [
+      { ...products[0], quantity: 1 },
+      { ...products[4], quantity: 1 }
+    ]
+  },
+  { 
+    id: 'ORD008', 
+    customer: { name: 'Pooja Reddy', email: 'pooja.reddy@example.com' }, 
+    date: '2023-08-05', 
+    status: 'Shipped', 
+    total: 89.99,
+    products: [
+      { ...products[1], quantity: 1 }
+    ]
+  },
+  { 
+    id: 'ORD009', 
+    customer: { name: 'Rajesh Nair', email: 'rajesh.nair@example.com' }, 
+    date: '2023-08-12', 
+    status: 'Delivered', 
+    total: 499.99,
+    products: [
+      { ...products[2], quantity: 1 }
+    ]
+  },
+  { 
+    id: 'ORD010', 
+    customer: { name: 'Deepika Joshi', email: 'deepika.joshi@example.com' }, 
+    date: '2023-09-01', 
+    status: 'Delivered', 
+    total: 129.99,
+    products: [
+      { ...products[4], quantity: 1 }
+    ]
+  },
+  { 
+    id: 'ORD011', 
+    customer: { name: 'Amit Kumar', email: 'amit.kumar@example.com' }, 
+    date: '2023-09-18', 
+    status: 'Shipped', 
+    total: 289.98,
+    products: [
+      { ...products[0], quantity: 1 },
+      { ...products[1], quantity: 1 }
+    ]
+  },
+  { 
+    id: 'ORD012', 
+    customer: { name: 'Nisha Agarwal', email: 'nisha.agarwal@example.com' }, 
+    date: '2023-11-05', 
+    status: 'Pending', 
+    total: 199.99,
+    products: [
+      { ...products[0], quantity: 1 }
+    ]
+  },
+  { 
+    id: 'ORD013', 
+    customer: { name: 'Vikram Singh', email: 'vikram.singh@example.com' }, 
+    date: '2023-11-20', 
+    status: 'Delivered', 
+    total: 589.98,
+    products: [
+      { ...products[2], quantity: 1 },
+      { ...products[1], quantity: 1 }
+    ]
+  },
+  { 
+    id: 'ORD014', 
+    customer: { name: 'Geeta Rao', email: 'geeta.rao@example.com' }, 
+    date: '2023-12-10', 
+    status: 'Shipped', 
+    total: 89.99,
+    products: [
+      { ...products[1], quantity: 1 }
+    ]
+  },
+  { 
+    id: 'ORD015', 
+    customer: { name: 'Manish Choudhary', email: 'manish.c@example.com' }, 
+    date: '2023-12-25', 
+    status: 'Pending', 
+    total: 329.98,
+    products: [
+      { ...products[0], quantity: 1 },
       { ...products[4], quantity: 1 }
     ]
   },

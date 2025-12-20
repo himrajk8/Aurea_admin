@@ -41,9 +41,8 @@ import {
 import { Button } from "@/components/ui/button"
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import type { ChartConfig } from "@/components/ui/chart"
-import { type RecentSale, type Order } from "@/lib/data";
+import { type RecentSale } from "@/lib/data";
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { useIsMobile } from '@/hooks/use-mobile'
 import { useData } from '@/context/DataContext'
 import { format, subMonths } from 'date-fns'
 import { Separator } from '@/components/ui/separator'
@@ -60,51 +59,57 @@ type ChartView = "month" | "product"
 export default function DashboardPage() {
   const { orders } = useData();
   const [chartView, setChartView] = useState<ChartView>("month");
-  const isMobile = useIsMobile();
   const [selectedSale, setSelectedSale] = useState<RecentSale | null>(null);
   const [isDetailsDialogOpen, setIsDetailsDialogOpen] = useState(false);
 
   const { totalRevenue, salesCount, activeNow, revenueGrowth, salesGrowth, activeGrowth, monthlySalesData, productSalesData, recentSales } = useMemo(() => {
-    const now = new Date();
+    const now = new Date('2023-12-31'); // Set a fixed date for consistent month view
     const lastMonth = subMonths(now, 1);
 
     const currentMonthOrders = orders.filter(o => {
         const orderDate = new Date(o.date);
-        return orderDate >= lastMonth && orderDate <= now;
+        return orderDate.getFullYear() === now.getFullYear() && orderDate.getMonth() === now.getMonth();
     });
 
     const previousMonthOrders = orders.filter(o => {
       const orderDate = new Date(o.date);
-      return orderDate >= subMonths(now, 2) && orderDate < lastMonth;
+      return orderDate.getFullYear() === lastMonth.getFullYear() && orderDate.getMonth() === lastMonth.getMonth();
     });
     
-    const totalRevenue = currentMonthOrders.reduce((sum, order) => sum + order.total, 0);
+    const totalRevenue = orders.reduce((sum, order) => sum + order.total, 0);
     const prevMonthRevenue = previousMonthOrders.reduce((sum, order) => sum + order.total, 0);
+    const currentMonthRevenue = currentMonthOrders.reduce((sum, order) => sum + order.total, 0);
     
     const salesCount = currentMonthOrders.length;
     const prevMonthSalesCount = previousMonthOrders.length;
 
-    const revenueGrowth = prevMonthRevenue > 0 ? ((totalRevenue - prevMonthRevenue) / prevMonthRevenue) * 100 : totalRevenue > 0 ? 100 : 0;
+    const revenueGrowth = prevMonthRevenue > 0 ? ((currentMonthRevenue - prevMonthRevenue) / prevMonthRevenue) * 100 : currentMonthRevenue > 0 ? 100 : 0;
     const salesGrowth = prevMonthSalesCount > 0 ? ((salesCount - prevMonthSalesCount) / prevMonthSalesCount) * 100 : salesCount > 0 ? 100 : 0;
     
-    // Placeholder static data for Active Now
     const activeNow = 573;
     const activeGrowth = 201;
 
-    // Monthly sales data
-    const monthlySales = Array.from({ length: 6 }, (_, i) => {
-      const d = subMonths(now, 5 - i);
-      return { month: format(d, 'MMMM'), sales: 0 };
-    });
+    // Monthly sales data from Jul to Dec
+    const monthlySales = [
+      { month: "July", sales: 0 },
+      { month: "August", sales: 0 },
+      { month: "September", sales: 0 },
+      { month: "October", sales: 0 },
+      { month: "November", sales: 0 },
+      { month: "December", sales: 0 },
+    ];
+
     orders.forEach(order => {
-      const orderMonth = format(new Date(order.date), 'MMMM');
-      const monthData = monthlySales.find(m => m.month === orderMonth);
-      if (monthData) {
-        monthData.sales += order.total;
+      const orderDate = new Date(order.date);
+      if (orderDate.getFullYear() === 2023) {
+        const orderMonth = format(orderDate, 'MMMM');
+        const monthData = monthlySales.find(m => m.month === orderMonth);
+        if (monthData) {
+          monthData.sales += order.total;
+        }
       }
     });
 
-    // Product sales data
     const productSales: { [key: string]: number } = {};
     orders.forEach(order => {
       order.products.forEach(p => {
