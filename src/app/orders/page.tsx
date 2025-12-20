@@ -229,7 +229,7 @@ export default function OrdersPage() {
               </SelectContent>
             </Select>
           </div>
-          <DialogFooter className="gap-2">
+          <DialogFooter className="flex-col-reverse sm:flex-row gap-2">
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
             </DialogClose>
@@ -249,7 +249,7 @@ export default function OrdersPage() {
           </DialogHeader>
           {selectedOrder && (
             <div className="grid gap-4 py-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-4">
                 <div className="grid gap-1">
                   <h3 className="font-semibold">Customer</h3>
                   <p>{selectedOrder.customer.name}</p>
@@ -266,7 +266,7 @@ export default function OrdersPage() {
                 <h3 className="font-semibold mb-2">Products</h3>
                 <div className="space-y-4">
                   {selectedOrder.products.map((product) => (
-                    <div key={product.id} className="flex items-center justify-between gap-4">
+                    <div key={product.id} className="flex items-start justify-between gap-4">
                       <Image
                         alt={product.name}
                         className="aspect-square rounded-md object-cover"
@@ -275,8 +275,8 @@ export default function OrdersPage() {
                         width="64"
                         data-ai-hint={product.image.hint}
                       />
-                      <div className="flex-1 min-w-0">
-                        <p className="font-medium truncate">{product.name}</p>
+                      <div className="flex-1">
+                        <p className="font-medium">{product.name}</p>
                         <p className="text-sm text-muted-foreground">Qty: {product.quantity}</p>
                       </div>
                       <p className="font-medium text-right whitespace-nowrap">₹{(product.price * product.quantity).toFixed(2)}</p>
