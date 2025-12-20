@@ -208,7 +208,7 @@ export default function OrdersPage() {
 
       {/* Update Status Dialog */}
       <Dialog open={isUpdateStatusDialogOpen} onOpenChange={setIsUpdateStatusDialogOpen}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-md w-[calc(100%-2rem)] rounded-lg">
           <DialogHeader>
             <DialogTitle>Update Status for Order {selectedOrder?.id}</DialogTitle>
             <DialogDescription>
