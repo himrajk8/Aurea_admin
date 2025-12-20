@@ -153,16 +153,16 @@ export default function ProductsPage() {
   return (
     <>
       <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
           <div>
             <h1 className="font-semibold text-lg md:text-2xl">Products</h1>
             <p className="text-sm text-muted-foreground">
               Manage your products and view their sales performance.
             </p>
           </div>
-          <Button size="sm" className="gap-1" onClick={() => setIsAddProductDialogOpen(true)}>
+          <Button size="sm" className="gap-1 shrink-0" onClick={() => setIsAddProductDialogOpen(true)}>
             <PlusCircle className="h-4 w-4" />
-            <span className="hidden sm:inline">Add Product</span>
+            <span className="hidden md:inline">Add Product</span>
           </Button>
         </div>
         <Card>
