@@ -178,16 +178,16 @@ export default function UsersPage() {
   return (
     <>
       <div className="flex flex-col gap-4">
-        <div className="flex items-center gap-4">
-          <div className="flex-1">
+        <div className="flex items-center justify-between">
+          <div>
             <h1 className="font-semibold text-lg md:text-2xl">Users</h1>
             <p className="text-sm text-muted-foreground">
               Manage users and their roles.
             </p>
           </div>
-          <Button size="sm" className="ml-auto gap-1" onClick={() => setIsAddUserDialogOpen(true)}>
+          <Button size="sm" className="gap-1" onClick={() => setIsAddUserDialogOpen(true)}>
             <PlusCircle className="h-4 w-4" />
-            Add User
+            <span className="hidden sm:inline">Add User</span>
           </Button>
         </div>
         <Card>
@@ -395,5 +395,3 @@ export default function UsersPage() {
     </>
   );
 }
-
-    
