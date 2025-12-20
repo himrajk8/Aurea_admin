@@ -1,7 +1,7 @@
 
 'use client'
 
-import React, { useState, useEffect } from "react"
+import React, { useState } from "react"
 import Image from "next/image"
 import {
   Card,
@@ -182,7 +182,7 @@ export default function ProductsPage() {
           </div>
           <Button size="sm" className="gap-1 shrink-0" onClick={() => setIsAddProductDialogOpen(true)}>
             <PlusCircle className="h-4 w-4" />
-            <span className="hidden sm:inline">Add Product</span>
+            <span className="sm:inline">Add Product</span>
           </Button>
         </div>
         <Card>
@@ -431,3 +431,5 @@ export default function ProductsPage() {
     </>
   )
 }
+
+    

@@ -45,7 +45,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { MoreHorizontal, PlusCircle, CheckCircle, XCircle } from "lucide-react"
-import { users as initialUsers, User } from "@/lib/data"
+import { useData } from "@/context/DataContext"
+import { type User } from "@/lib/data"
 import { useToast } from "@/hooks/use-toast"
 
 const roleVariantMap: Record<User['role'], "default" | "secondary" | "outline"> = {
@@ -93,7 +94,7 @@ const permissionSections = ['dashboard', 'orders', 'products', 'users'];
 
 export default function UsersPage() {
   const { toast } = useToast()
-  const [users, setUsers] = useState<User[]>(initialUsers)
+  const { users, setUsers } = useData()
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
   const [isAddUserDialogOpen, setIsAddUserDialogOpen] = useState(false)
   const [isPermissionsDialogOpen, setIsPermissionsDialogOpen] = useState(false)
@@ -178,14 +179,14 @@ export default function UsersPage() {
   return (
     <>
       <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
           <div>
             <h1 className="font-semibold text-lg md:text-2xl">Users</h1>
             <p className="text-sm text-muted-foreground">
               Manage users and their roles.
             </p>
           </div>
-          <Button size="sm" className="gap-1" onClick={() => setIsAddUserDialogOpen(true)}>
+          <Button size="sm" className="gap-1 shrink-0" onClick={() => setIsAddUserDialogOpen(true)}>
             <PlusCircle className="h-4 w-4" />
             <span className="hidden sm:inline">Add User</span>
           </Button>
@@ -395,3 +396,5 @@ export default function UsersPage() {
     </>
   );
 }
+
+    

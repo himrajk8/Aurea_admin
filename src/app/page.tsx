@@ -56,7 +56,7 @@ const chartConfig = {
 type ChartView = "month" | "product"
 
 export default function DashboardPage() {
-  const { orders, products } = useData();
+  const { orders } = useData();
   const [chartView, setChartView] = useState<ChartView>("month");
   const isMobile = useIsMobile();
   const [selectedSale, setSelectedSale] = useState<RecentSale | null>(null);
@@ -66,10 +66,14 @@ export default function DashboardPage() {
     const now = new Date();
     const lastMonth = subMonths(now, 1);
 
-    const currentMonthOrders = orders.filter(o => new Date(o.date) >= lastMonth);
+    const currentMonthOrders = orders.filter(o => {
+        const orderDate = new Date(o.date);
+        return orderDate >= lastMonth && orderDate <= now;
+    });
+
     const previousMonthOrders = orders.filter(o => {
       const orderDate = new Date(o.date);
-      return orderDate < lastMonth && orderDate >= subMonths(now, 2);
+      return orderDate >= subMonths(now, 2) && orderDate < lastMonth;
     });
     
     const totalRevenue = currentMonthOrders.reduce((sum, order) => sum + order.total, 0);
@@ -185,7 +189,7 @@ export default function DashboardPage() {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
@@ -332,3 +336,5 @@ export default function DashboardPage() {
     </>
   )
 }
+
+    
