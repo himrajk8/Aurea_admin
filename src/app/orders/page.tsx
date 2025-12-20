@@ -248,13 +248,13 @@ export default function OrdersPage() {
           </DialogHeader>
           {selectedOrder && (
             <div className="grid gap-4 py-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid gap-1">
                   <h3 className="font-semibold">Customer</h3>
                   <p>{selectedOrder.customer.name}</p>
-                  <p className="text-sm text-muted-foreground">{selectedOrder.customer.email}</p>
+                  <p className="text-sm text-muted-foreground break-all">{selectedOrder.customer.email}</p>
                 </div>
-                <div>
+                <div className="grid gap-1">
                   <h3 className="font-semibold">Order Info</h3>
                   <p>Date: {selectedOrder.date}</p>
                   <p>Status: <Badge variant={statusVariantMap[selectedOrder.status]} className={statusVariantMap[selectedOrder.status] === 'default' ? 'bg-primary text-primary-foreground' : ''}>{selectedOrder.status}</Badge></p>
@@ -300,5 +300,3 @@ export default function OrdersPage() {
     </>
   )
 }
-
-    
