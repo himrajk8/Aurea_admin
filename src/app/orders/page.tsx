@@ -266,7 +266,7 @@ export default function OrdersPage() {
                 <h3 className="font-semibold mb-2">Products</h3>
                 <div className="space-y-4">
                   {selectedOrder.products.map((product) => (
-                    <div key={product.id} className="flex items-center gap-4">
+                    <div key={product.id} className="flex items-center justify-between gap-4">
                       <Image
                         alt={product.name}
                         className="aspect-square rounded-md object-cover"
@@ -275,11 +275,11 @@ export default function OrdersPage() {
                         width="64"
                         data-ai-hint={product.image.hint}
                       />
-                      <div className="flex-1">
-                        <p className="font-medium">{product.name}</p>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-medium truncate">{product.name}</p>
                         <p className="text-sm text-muted-foreground">Qty: {product.quantity}</p>
                       </div>
-                      <p>₹{(product.price * product.quantity).toFixed(2)}</p>
+                      <p className="font-medium text-right whitespace-nowrap">₹{(product.price * product.quantity).toFixed(2)}</p>
                     </div>
                   ))}
                 </div>
