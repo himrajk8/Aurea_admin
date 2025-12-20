@@ -6,7 +6,10 @@ import Image from "next/image"
 import {
   Card,
   CardContent,
-  CardFooter
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  CardDescription,
 } from "@/components/ui/card"
 import {
   Table,
@@ -130,6 +133,22 @@ export default function ProductsPage() {
   const filteredProducts = products.filter((product) =>
     product.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
+  
+  const ProductActions = ({ product }: { product: Product }) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button aria-haspopup="true" size="icon" variant="ghost">
+          <MoreHorizontal className="h-4 w-4" />
+          <span className="sr-only">Toggle menu</span>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+        <DropdownMenuItem onClick={() => handleEditClick(product)}>Edit</DropdownMenuItem>
+        <DropdownMenuItem className="text-destructive" onClick={() => handleActionClick('Delete')}>Delete</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
 
   return (
     <>
@@ -148,65 +167,91 @@ export default function ProductsPage() {
         </div>
         <Card>
           <CardContent className="pt-6">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="hidden w-[100px] sm:table-cell">
-                    <span className="sr-only">Image</span>
-                  </TableHead>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="hidden md:table-cell">Price</TableHead>
-                  <TableHead className="hidden md:table-cell">
-                    Stock
-                  </TableHead>
-                  <TableHead>
-                    <span className="sr-only">Actions</span>
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredProducts.map((product) => (
-                  <TableRow key={product.id}>
-                    <TableCell className="hidden sm:table-cell">
-                      <Image
-                        alt="Product image"
-                        className="aspect-square rounded-md object-cover"
-                        height="64"
-                        src={product.image.url}
-                        width="64"
-                        data-ai-hint={product.image.hint}
-                      />
-                    </TableCell>
-                    <TableCell className="font-medium">{product.name}</TableCell>
-                    <TableCell>
+            {/* Mobile View */}
+            <div className="md:hidden">
+              {filteredProducts.map((product) => (
+                <Card key={product.id} className="mb-4">
+                  <CardHeader>
+                    <div className="flex justify-between items-start gap-4">
+                      <div className="flex items-start gap-4">
+                        <Image
+                          alt="Product image"
+                          className="aspect-square rounded-md object-cover"
+                          height="64"
+                          src={product.image.url}
+                          width="64"
+                          data-ai-hint={product.image.hint}
+                        />
+                        <div>
+                          <CardTitle className="text-lg leading-tight">{product.name}</CardTitle>
+                          <CardDescription>₹{product.price.toFixed(2)}</CardDescription>
+                        </div>
+                      </div>
+                      <ProductActions product={product} />
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-muted-foreground">Status</span>
                       <Badge variant={statusVariantMap[product.status]} className={statusVariantMap[product.status] === 'default' ? 'bg-primary text-primary-foreground' : ''}>{product.status}</Badge>
-                    </TableCell>
-                    <TableCell className="hidden md:table-cell">
-                      ₹{product.price.toFixed(2)}
-                    </TableCell>
-                    <TableCell className="hidden md:table-cell">
-                      {product.stock}
-                    </TableCell>
-                    <TableCell>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button aria-haspopup="true" size="icon" variant="ghost">
-                            <MoreHorizontal className="h-4 w-4" />
-                            <span className="sr-only">Toggle menu</span>
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                          <DropdownMenuItem onClick={() => handleEditClick(product)}>Edit</DropdownMenuItem>
-                          <DropdownMenuItem className="text-destructive" onClick={() => handleActionClick('Delete')}>Delete</DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </TableCell>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-muted-foreground">Stock</span>
+                      <span>{product.stock}</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            {/* Desktop View */}
+            <div className="hidden md:block">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-[80px] sm:table-cell">
+                      <span className="sr-only">Image</span>
+                    </TableHead>
+                    <TableHead>Name</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Price</TableHead>
+                    <TableHead>Stock</TableHead>
+                    <TableHead>
+                      <span className="sr-only">Actions</span>
+                    </TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {filteredProducts.map((product) => (
+                    <TableRow key={product.id}>
+                      <TableCell className="sm:table-cell">
+                        <Image
+                          alt="Product image"
+                          className="aspect-square rounded-md object-cover"
+                          height="64"
+                          src={product.image.url}
+                          width="64"
+                          data-ai-hint={product.image.hint}
+                        />
+                      </TableCell>
+                      <TableCell className="font-medium">{product.name}</TableCell>
+                      <TableCell>
+                        <Badge variant={statusVariantMap[product.status]} className={statusVariantMap[product.status] === 'default' ? 'bg-primary text-primary-foreground' : ''}>{product.status}</Badge>
+                      </TableCell>
+                      <TableCell>
+                        ₹{product.price.toFixed(2)}
+                      </TableCell>
+                      <TableCell>
+                        {product.stock}
+                      </TableCell>
+                      <TableCell>
+                        <ProductActions product={product} />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           </CardContent>
           <CardFooter>
             <div className="text-xs text-muted-foreground">
