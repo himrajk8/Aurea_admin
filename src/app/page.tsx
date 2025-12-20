@@ -145,58 +145,37 @@ export default function DashboardPage() {
 
   const RecentSalesContent = ({ sale }: { sale: RecentSale }) => {
     const content = (
-      <div className="flex items-start gap-4">
+      <div className="flex items-center gap-4">
         <Avatar className="h-9 w-9 border flex-shrink-0">
           <AvatarFallback>{sale.customer.name.charAt(0)}</AvatarFallback>
         </Avatar>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium leading-none truncate">{sale.customer.name}</p>
-          {!isMobile && (
-             <p className="text-sm text-muted-foreground truncate">
-              {sale.customer.email}
-            </p>
-          )}
-           <div className="mt-2 space-y-2">
-            {sale.products.map(product => (
-              <div key={product.id} className="flex items-center gap-2 text-xs">
-                <Image 
-                  src={product.image.url}
-                  alt={product.name}
-                  width={24}
-                  height={24}
-                  className="rounded-sm"
-                />
-                <span className="text-muted-foreground">{product.quantity} x</span>
-                <span className="truncate flex-1">{product.name}</span>
-              </div>
-            ))}
-          </div>
+           <p className="text-sm text-muted-foreground truncate">
+            {sale.customer.email}
+          </p>
         </div>
         <div className="font-medium text-right whitespace-nowrap flex-shrink-0">+₹{sale.total.toFixed(2)}</div>
       </div>
     );
 
-    if (isMobile) {
-      return (
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex-1 min-w-0">{content}</div>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button aria-haspopup="true" size="icon" variant="ghost">
-                <MoreHorizontal className="h-4 w-4" />
-                <span className="sr-only">Toggle menu</span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Actions</DropdownMenuLabel>
-              <DropdownMenuItem onClick={() => handleViewDetailsClick(sale)}>View Details</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      );
-    }
-    
-    return content;
+    return (
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex-1 min-w-0">{content}</div>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button aria-haspopup="true" size="icon" variant="ghost">
+              <MoreHorizontal className="h-4 w-4" />
+              <span className="sr-only">Toggle menu</span>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuItem onClick={() => handleViewDetailsClick(sale)}>View Details</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    );
   };
 
   return (
