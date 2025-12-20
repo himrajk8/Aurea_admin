@@ -1,4 +1,5 @@
 
+
 'use client'
 
 import { useState } from "react"
@@ -228,7 +229,7 @@ export default function OrdersPage() {
               </SelectContent>
             </Select>
           </div>
-          <DialogFooter>
+          <DialogFooter className="gap-2">
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
             </DialogClose>
@@ -239,7 +240,7 @@ export default function OrdersPage() {
       
       {/* View Details Dialog */}
       <Dialog open={isViewDetailsDialogOpen} onOpenChange={setIsViewDetailsDialogOpen}>
-        <DialogContent className="sm:max-w-lg w-[calc(100%-2rem)] rounded-lg">
+        <DialogContent className="w-[calc(100%-2rem)] sm:max-w-lg rounded-lg">
           <DialogHeader>
             <DialogTitle>Order Details</DialogTitle>
             <DialogDescription>
