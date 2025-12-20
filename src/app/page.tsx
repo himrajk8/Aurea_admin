@@ -2,6 +2,7 @@
 'use client'
 
 import React, { useState, useMemo } from 'react'
+import Image from 'next/image'
 import {
   Card,
   CardContent,
@@ -40,11 +41,12 @@ import {
 import { Button } from "@/components/ui/button"
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import type { ChartConfig } from "@/components/ui/chart"
-import { type RecentSale } from "@/lib/data";
+import { type RecentSale, type Order } from "@/lib/data";
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { useData } from '@/context/DataContext'
 import { format, subMonths } from 'date-fns'
+import { Separator } from '@/components/ui/separator'
 
 const chartConfig = {
   sales: {
@@ -118,12 +120,7 @@ export default function DashboardPage() {
 
     const recentSales: RecentSale[] = [...orders]
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-      .slice(0, 5)
-      .map(order => ({
-        name: order.customer.name,
-        email: order.customer.email,
-        amount: `+₹${order.total.toFixed(2)}`,
-      }));
+      .slice(0, 5);
 
     return {
       totalRevenue,
@@ -148,25 +145,40 @@ export default function DashboardPage() {
 
   const RecentSalesContent = ({ sale }: { sale: RecentSale }) => {
     const content = (
-       <div className="flex items-center gap-4">
+      <div className="flex items-start gap-4">
         <Avatar className="h-9 w-9 border flex-shrink-0">
-          <AvatarFallback>{sale.name.charAt(0)}</AvatarFallback>
+          <AvatarFallback>{sale.customer.name.charAt(0)}</AvatarFallback>
         </Avatar>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium leading-none truncate">{sale.name}</p>
+          <p className="text-sm font-medium leading-none truncate">{sale.customer.name}</p>
           {!isMobile && (
              <p className="text-sm text-muted-foreground truncate">
-              {sale.email}
+              {sale.customer.email}
             </p>
           )}
+           <div className="mt-2 space-y-2">
+            {sale.products.map(product => (
+              <div key={product.id} className="flex items-center gap-2 text-xs">
+                <Image 
+                  src={product.image.url}
+                  alt={product.name}
+                  width={24}
+                  height={24}
+                  className="rounded-sm"
+                />
+                <span className="text-muted-foreground">{product.quantity} x</span>
+                <span className="truncate flex-1">{product.name}</span>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="font-medium text-right whitespace-nowrap flex-shrink-0">{sale.amount}</div>
+        <div className="font-medium text-right whitespace-nowrap flex-shrink-0">+₹{sale.total.toFixed(2)}</div>
       </div>
     );
 
     if (isMobile) {
       return (
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-start justify-between gap-4">
           <div className="flex-1 min-w-0">{content}</div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -316,13 +328,36 @@ export default function DashboardPage() {
             <div className="grid gap-4 py-4">
               <div className="flex items-center gap-4">
                 <Avatar className="h-12 w-12 border">
-                    <AvatarFallback>{selectedSale.name.charAt(0)}</AvatarFallback>
+                    <AvatarFallback>{selectedSale.customer.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div>
-                  <p className="font-medium">{selectedSale.name}</p>
-                  <p className="text-sm text-muted-foreground">{selectedSale.email}</p>
+                  <p className="font-medium">{selectedSale.customer.name}</p>
+                  <p className="text-sm text-muted-foreground">{selectedSale.customer.email}</p>
                 </div>
-                <div className="ml-auto font-medium">{selectedSale.amount}</div>
+                <div className="ml-auto font-medium">+₹{selectedSale.total.toFixed(2)}</div>
+              </div>
+              <Separator />
+               <div>
+                <h3 className="font-semibold mb-2">Products</h3>
+                <div className="space-y-4">
+                  {selectedSale.products.map((product) => (
+                    <div key={product.id} className="flex items-start justify-between gap-4">
+                      <Image
+                        alt={product.name}
+                        className="aspect-square rounded-md object-cover"
+                        height="64"
+                        src={product.image.url}
+                        width="64"
+                        data-ai-hint={product.image.hint}
+                      />
+                      <div className="flex-1">
+                        <p className="font-medium">{product.name}</p>
+                        <p className="text-sm text-muted-foreground">Qty: {product.quantity}</p>
+                      </div>
+                      <p className="font-medium text-right whitespace-nowrap">₹{(product.price * product.quantity).toFixed(2)}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           )}
@@ -336,5 +371,3 @@ export default function DashboardPage() {
     </>
   )
 }
-
-    

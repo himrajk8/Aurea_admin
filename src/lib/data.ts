@@ -1,5 +1,7 @@
 
+
 import { PlaceHolderImages } from './placeholder-images';
+import type { Order } from './data';
 
 const findImage = (id: string, fallbackSeed: string) => {
   const image = PlaceHolderImages.find((img) => img.id === id);
@@ -109,16 +111,4 @@ export const users: User[] = [
   { id: 'USR005', name: 'Rohan Mehta', email: 'rohan.mehta@example.com', role: 'Viewer', lastLogin: '2023-10-26 11:45 AM' },
 ];
 
-export type RecentSale = {
-  name: string;
-  email: string;
-  amount: string;
-}
-
-export const recentSales: RecentSale[] = [
-  { name: 'Priya Sharma', email: 'priya.sharma@email.com', amount: '+₹1,999.00' },
-  { name: 'Rohan Gupta', email: 'rohan.gupta@email.com', amount: '+₹39.00' },
-  { name: 'Ananya Reddy', email: 'ananya.reddy@email.com', amount: '+₹299.00' },
-  { name: 'Vikram Singh', email: 'vikram.singh@email.com', amount: '+₹99.00' },
-  { name: 'Aisha Khan', email: 'aisha.khan@email.com', amount: '+₹39.00' },
-];
+export type RecentSale = Order;
