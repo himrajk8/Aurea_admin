@@ -261,7 +261,7 @@ export default function UsersPage() {
 
       {/* Edit Role Dialog */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-md w-[calc(100%-2rem)] rounded-lg">
           <DialogHeader>
             <DialogTitle>Edit Role for {selectedUser?.name}</DialogTitle>
             <DialogDescription>
@@ -280,7 +280,7 @@ export default function UsersPage() {
               </SelectContent>
             </Select>
           </div>
-          <DialogFooter>
+          <DialogFooter className="flex-col-reverse sm:flex-row gap-2">
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
             </DialogClose>
@@ -291,7 +291,7 @@ export default function UsersPage() {
       
       {/* Add User Dialog */}
       <Dialog open={isAddUserDialogOpen} onOpenChange={setIsAddUserDialogOpen}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-md w-[calc(100%-2rem)] rounded-lg">
           <DialogHeader>
             <DialogTitle>Add New User</DialogTitle>
             <DialogDescription>
@@ -341,7 +341,7 @@ export default function UsersPage() {
               </Select>
             </div>
           </div>
-          <DialogFooter>
+          <DialogFooter className="flex-col-reverse sm:flex-row gap-2">
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
             </DialogClose>
@@ -352,7 +352,7 @@ export default function UsersPage() {
 
       {/* View Permissions Dialog */}
       <Dialog open={isPermissionsDialogOpen} onOpenChange={setIsPermissionsDialogOpen}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-lg w-[calc(100%-2rem)] rounded-lg">
           <DialogHeader>
             <DialogTitle>Permissions for {selectedUser?.name}</DialogTitle>
             <DialogDescription>
