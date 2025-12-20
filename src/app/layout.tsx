@@ -9,6 +9,7 @@ import { SidebarProvider } from '@/components/ui/sidebar';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AppShell } from '@/components/app-shell';
 import { SearchProvider } from '@/context/SearchContext';
+import { DataProvider } from '@/context/DataContext';
 
 export default function RootLayout({
   children,
@@ -27,17 +28,19 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <SearchProvider>
-            {showAppShell ? (
-              <SidebarProvider defaultOpen>
-                <AppShell>
-                  {children}
-                </AppShell>
-              </SidebarProvider>
-            ) : (
-              children
-            )}
-          </SearchProvider>
+          <DataProvider>
+            <SearchProvider>
+              {showAppShell ? (
+                <SidebarProvider defaultOpen>
+                  <AppShell>
+                    {children}
+                  </AppShell>
+                </SidebarProvider>
+              ) : (
+                children
+              )}
+            </SearchProvider>
+          </DataProvider>
           <Toaster />
         </ThemeProvider>
       </body>

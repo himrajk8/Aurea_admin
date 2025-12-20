@@ -1,5 +1,4 @@
 
-
 'use client'
 
 import { useState } from "react"
@@ -46,10 +45,11 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { MoreHorizontal } from "lucide-react"
-import { orders as initialOrders, Order } from "@/lib/data"
+import { type Order } from "@/lib/data"
 import { useSearch } from "@/context/SearchContext"
 import { useToast } from "@/hooks/use-toast"
 import Image from "next/image"
+import { useData } from "@/context/DataContext"
 
 const statusVariantMap: Record<Order['status'], "default" | "secondary" | "outline" | "destructive"> = {
   'Pending': 'secondary',
@@ -61,7 +61,7 @@ const statusVariantMap: Record<Order['status'], "default" | "secondary" | "outli
 export default function OrdersPage() {
   const { searchQuery } = useSearch();
   const { toast } = useToast()
-  const [orders, setOrders] = useState<Order[]>(initialOrders)
+  const { orders, setOrders } = useData();
   const [isUpdateStatusDialogOpen, setIsUpdateStatusDialogOpen] = useState(false)
   const [isViewDetailsDialogOpen, setIsViewDetailsDialogOpen] = useState(false)
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null)
@@ -229,7 +229,7 @@ export default function OrdersPage() {
               </SelectContent>
             </Select>
           </div>
-          <DialogFooter className="flex-col-reverse sm:flex-row gap-2">
+          <DialogFooter className="flex-col-reverse sm:flex-row sm:justify-end gap-2">
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
             </DialogClose>
@@ -249,7 +249,7 @@ export default function OrdersPage() {
           </DialogHeader>
           {selectedOrder && (
             <div className="grid gap-4 py-4">
-              <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-4">
+              <div className="grid gap-4 sm:grid-cols-2 sm:gap-x-4">
                 <div className="grid gap-1">
                   <h3 className="font-semibold">Customer</h3>
                   <p>{selectedOrder.customer.name}</p>

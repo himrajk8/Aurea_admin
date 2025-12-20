@@ -1,7 +1,7 @@
 
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useMemo } from 'react'
 import {
   Card,
   CardContent,
@@ -40,26 +40,11 @@ import {
 import { Button } from "@/components/ui/button"
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import type { ChartConfig } from "@/components/ui/chart"
-import { recentSales as recentSalesData, RecentSale } from "@/lib/data";
+import { type RecentSale } from "@/lib/data";
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { useIsMobile } from '@/hooks/use-mobile'
-
-const monthlySalesData = [
-  { month: "January", sales: 45231 },
-  { month: "February", sales: 51241 },
-  { month: "March", sales: 60123 },
-  { month: "April", sales: 48912 },
-  { month: "May", sales: 72341 },
-  { month: "June", sales: 81231 },
-]
-
-const productSalesData = [
-  { product: "Headphones", sales: 25000 },
-  { product: "Tracker", sales: 18000 },
-  { product: "Monitor", sales: 32000 },
-  { product: "Chair", sales: 15000 },
-  { product: "Keyboard", sales: 22000 },
-]
+import { useData } from '@/context/DataContext'
+import { format, subMonths } from 'date-fns'
 
 const chartConfig = {
   sales: {
@@ -71,12 +56,86 @@ const chartConfig = {
 type ChartView = "month" | "product"
 
 export default function DashboardPage() {
+  const { orders, products } = useData();
   const [chartView, setChartView] = useState<ChartView>("month");
-  const chartData = chartView === 'month' ? monthlySalesData : productSalesData;
-  const dataKey = chartView === 'month' ? 'month' : 'product';
   const isMobile = useIsMobile();
   const [selectedSale, setSelectedSale] = useState<RecentSale | null>(null);
   const [isDetailsDialogOpen, setIsDetailsDialogOpen] = useState(false);
+
+  const { totalRevenue, salesCount, activeNow, revenueGrowth, salesGrowth, activeGrowth, monthlySalesData, productSalesData, recentSales } = useMemo(() => {
+    const now = new Date();
+    const lastMonth = subMonths(now, 1);
+
+    const currentMonthOrders = orders.filter(o => new Date(o.date) >= lastMonth);
+    const previousMonthOrders = orders.filter(o => {
+      const orderDate = new Date(o.date);
+      return orderDate < lastMonth && orderDate >= subMonths(now, 2);
+    });
+    
+    const totalRevenue = currentMonthOrders.reduce((sum, order) => sum + order.total, 0);
+    const prevMonthRevenue = previousMonthOrders.reduce((sum, order) => sum + order.total, 0);
+    
+    const salesCount = currentMonthOrders.length;
+    const prevMonthSalesCount = previousMonthOrders.length;
+
+    const revenueGrowth = prevMonthRevenue > 0 ? ((totalRevenue - prevMonthRevenue) / prevMonthRevenue) * 100 : totalRevenue > 0 ? 100 : 0;
+    const salesGrowth = prevMonthSalesCount > 0 ? ((salesCount - prevMonthSalesCount) / prevMonthSalesCount) * 100 : salesCount > 0 ? 100 : 0;
+    
+    // Placeholder static data for Active Now
+    const activeNow = 573;
+    const activeGrowth = 201;
+
+    // Monthly sales data
+    const monthlySales = Array.from({ length: 6 }, (_, i) => {
+      const d = subMonths(now, 5 - i);
+      return { month: format(d, 'MMMM'), sales: 0 };
+    });
+    orders.forEach(order => {
+      const orderMonth = format(new Date(order.date), 'MMMM');
+      const monthData = monthlySales.find(m => m.month === orderMonth);
+      if (monthData) {
+        monthData.sales += order.total;
+      }
+    });
+
+    // Product sales data
+    const productSales: { [key: string]: number } = {};
+    orders.forEach(order => {
+      order.products.forEach(p => {
+        if (productSales[p.name]) {
+          productSales[p.name] += p.price * p.quantity;
+        } else {
+          productSales[p.name] = p.price * p.quantity;
+        }
+      });
+    });
+    const productSalesData = Object.entries(productSales).map(([product, sales]) => ({ product, sales })).slice(0, 5);
+
+
+    const recentSales: RecentSale[] = [...orders]
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+      .slice(0, 5)
+      .map(order => ({
+        name: order.customer.name,
+        email: order.customer.email,
+        amount: `+₹${order.total.toFixed(2)}`,
+      }));
+
+    return {
+      totalRevenue,
+      salesCount,
+      activeNow,
+      revenueGrowth,
+      salesGrowth,
+      activeGrowth,
+      monthlySalesData: monthlySales,
+      productSalesData,
+      recentSales
+    };
+  }, [orders]);
+  
+  const chartData = chartView === 'month' ? monthlySalesData : productSalesData;
+  const dataKey = chartView === 'month' ? 'month' : 'product';
 
   const handleViewDetailsClick = (sale: RecentSale) => {
     setSelectedSale(sale);
@@ -84,53 +143,49 @@ export default function DashboardPage() {
   };
 
   const RecentSalesContent = ({ sale }: { sale: RecentSale }) => {
-    if (isMobile) {
-      return (
-        <div className="flex items-center gap-4">
-          <Avatar className="h-9 w-9 border">
-             <AvatarFallback>{sale.name.charAt(0)}</AvatarFallback>
-          </Avatar>
-          <div className="grid gap-0.5">
-            <p className="text-sm font-medium leading-none">{sale.name}</p>
-          </div>
-          <div className="ml-auto flex items-center gap-2">
-             <div className="font-medium text-right whitespace-nowrap">{sale.amount}</div>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button aria-haspopup="true" size="icon" variant="ghost">
-                  <MoreHorizontal className="h-4 w-4" />
-                  <span className="sr-only">Toggle menu</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                <DropdownMenuItem onClick={() => handleViewDetailsClick(sale)}>View Details</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </div>
-      );
-    }
-
-    return (
-      <div className="flex items-center gap-4">
+    const content = (
+       <div className="flex items-center gap-4">
         <Avatar className="h-9 w-9 border flex-shrink-0">
           <AvatarFallback>{sale.name.charAt(0)}</AvatarFallback>
         </Avatar>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium leading-none truncate">{sale.name}</p>
-          <p className="text-sm text-muted-foreground truncate">
-            {sale.email}
-          </p>
+          {!isMobile && (
+             <p className="text-sm text-muted-foreground truncate">
+              {sale.email}
+            </p>
+          )}
         </div>
         <div className="font-medium text-right whitespace-nowrap flex-shrink-0">{sale.amount}</div>
       </div>
     );
+
+    if (isMobile) {
+      return (
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex-1 min-w-0">{content}</div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button aria-haspopup="true" size="icon" variant="ghost">
+                <MoreHorizontal className="h-4 w-4" />
+                <span className="sr-only">Toggle menu</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+              <DropdownMenuItem onClick={() => handleViewDetailsClick(sale)}>View Details</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      );
+    }
+    
+    return content;
   };
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
@@ -139,21 +194,21 @@ export default function DashboardPage() {
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">₹45,231.89</div>
+            <div className="text-2xl font-bold">₹{totalRevenue.toFixed(2)}</div>
             <p className="text-xs text-muted-foreground">
-              +20.1% from last month
+              {revenueGrowth >= 0 ? '+' : ''}{revenueGrowth.toFixed(1)}% from last month
             </p>
           </CardContent>
         </Card>
-        <Card>
+         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Sales</CardTitle>
             <CreditCard className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+12,234</div>
+            <div className="text-2xl font-bold">+{salesCount}</div>
             <p className="text-xs text-muted-foreground">
-              +19% from last month
+               {salesGrowth >= 0 ? '+' : ''}{salesGrowth.toFixed(1)}% from last month
             </p>
           </CardContent>
         </Card>
@@ -163,9 +218,9 @@ export default function DashboardPage() {
             <Activity className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+573</div>
+            <div className="text-2xl font-bold">+{activeNow}</div>
             <p className="text-xs text-muted-foreground">
-              +201 since last hour
+              +{activeGrowth} since last hour
             </p>
           </CardContent>
         </Card>
@@ -232,12 +287,12 @@ export default function DashboardPage() {
           <CardHeader>
             <CardTitle>Recent Sales</CardTitle>
             <CardDescription>
-              You made 265 sales this month.
+              You made {salesCount} sales this month.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {recentSalesData.map((sale, index) => (
+              {recentSales.map((sale, index) => (
                 <RecentSalesContent key={index} sale={sale} />
               ))}
             </div>

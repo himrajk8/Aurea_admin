@@ -47,9 +47,10 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { MoreHorizontal, PlusCircle } from "lucide-react"
-import { products as productsData, Product } from "@/lib/data"
+import { type Product } from "@/lib/data"
 import { useToast } from "@/hooks/use-toast"
 import { useSearch } from "@/context/SearchContext"
+import { useData } from "@/context/DataContext"
 
 const statusVariantMap: Record<Product['status'], "default" | "secondary" | "outline"> = {
   'In Stock': 'default',
@@ -66,7 +67,7 @@ const defaultNewProduct: Omit<Product, 'id' | 'image'> = {
 
 export default function ProductsPage() {
   const { toast } = useToast()
-  const [products, setProducts] = useState<Product[]>(productsData)
+  const { products, setProducts, setOrders } = useData();
   const [isAddProductDialogOpen, setIsAddProductDialogOpen] = useState(false)
   const [newProductData, setNewProductData] = useState(defaultNewProduct)
   const { searchQuery } = useSearch();
@@ -114,6 +115,25 @@ export default function ProductsPage() {
       }
 
       setProducts(products.map(p => p.id === editingProduct.id ? editingProduct : p));
+
+      // Update orders with the new product price
+      setOrders(prevOrders => {
+        return prevOrders.map(order => {
+          let orderTotal = 0;
+          const updatedProducts = order.products.map(p => {
+            if (p.id === editingProduct.id) {
+              const updatedProduct = { ...p, price: editingProduct.price };
+              orderTotal += updatedProduct.price * updatedProduct.quantity;
+              return updatedProduct;
+            }
+            orderTotal += p.price * p.quantity;
+            return p;
+          });
+          return { ...order, products: updatedProducts, total: orderTotal };
+        });
+      });
+
+
       toast({
         title: 'Product Updated',
         description: `${editingProduct.name} has been updated successfully.`,
@@ -162,7 +182,7 @@ export default function ProductsPage() {
           </div>
           <Button size="sm" className="gap-1 shrink-0" onClick={() => setIsAddProductDialogOpen(true)}>
             <PlusCircle className="h-4 w-4" />
-            <span className="hidden md:inline">Add Product</span>
+            <span className="hidden sm:inline">Add Product</span>
           </Button>
         </div>
         <Card>
