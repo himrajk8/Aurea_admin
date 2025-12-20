@@ -239,7 +239,7 @@ export default function OrdersPage() {
       
       {/* View Details Dialog */}
       <Dialog open={isViewDetailsDialogOpen} onOpenChange={setIsViewDetailsDialogOpen}>
-        <DialogContent className="sm:max-w-lg rounded-lg m-4">
+        <DialogContent className="sm:max-w-lg w-[calc(100%-2rem)] rounded-lg">
           <DialogHeader>
             <DialogTitle>Order Details</DialogTitle>
             <DialogDescription>
