@@ -84,10 +84,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const desktopSidebar = (
     <Sidebar className="hidden border-r bg-sidebar text-sidebar-foreground md:block">
       <SidebarHeader className="p-4">
-        <button
-          onClick={toggleSidebar}
-          className="flex items-center gap-2 text-xl font-semibold"
-        >
+        <Link href="/" className="flex items-center gap-2 text-xl font-semibold">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -101,7 +98,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
           </svg>
           <span>Admin</span>
-        </button>
+        </Link>
       </SidebarHeader>
 
       <SidebarContent className="p-2">
@@ -136,10 +133,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
             <SheetDescription className="sr-only">Navigation links for the application.</SheetDescription>
              <SidebarHeader className="p-4">
-          <button
-            onClick={toggleSidebar}
-            className="flex items-center gap-2 text-xl font-semibold"
-          >
+          <Link href="/" className="flex items-center gap-2 text-xl font-semibold" onClick={() => setOpenMobile(false)}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -153,7 +147,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
             </svg>
             <span>Admin</span>
-          </button>
+          </Link>
         </SidebarHeader>
 
         <SidebarContent className="p-2">
