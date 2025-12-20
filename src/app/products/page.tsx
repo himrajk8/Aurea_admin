@@ -172,9 +172,9 @@ export default function ProductsPage() {
               {filteredProducts.map((product) => (
                 <Card key={product.id} className="mb-4">
                   <CardHeader>
-                    <div className="flex justify-between items-start gap-4">
-                      <div className="flex items-start gap-4">
-                        <Image
+                    <div className="flex justify-between items-start">
+                      <div className="flex items-center gap-4">
+                         <Image
                           alt="Product image"
                           className="aspect-square rounded-md object-cover"
                           height="64"
@@ -263,7 +263,7 @@ export default function ProductsPage() {
 
       {/* Add Product Dialog */}
       <Dialog open={isAddProductDialogOpen} onOpenChange={setIsAddProductDialogOpen}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-md w-[calc(100%-2rem)] rounded-lg">
           <DialogHeader>
             <DialogTitle>Add New Product</DialogTitle>
             <DialogDescription>
@@ -325,7 +325,7 @@ export default function ProductsPage() {
               </Select>
             </div>
           </div>
-          <DialogFooter>
+          <DialogFooter className="flex-col-reverse sm:flex-row gap-2">
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
             </DialogClose>
@@ -336,7 +336,7 @@ export default function ProductsPage() {
 
       {/* Edit Product Dialog */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-md w-[calc(100%-2rem)] rounded-lg">
           <DialogHeader>
             <DialogTitle>Edit Product</DialogTitle>
             <DialogDescription>
@@ -400,7 +400,7 @@ export default function ProductsPage() {
               </div>
             </div>
           )}
-          <DialogFooter>
+          <DialogFooter className="flex-col-reverse sm:flex-row gap-2">
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
             </DialogClose>
@@ -411,3 +411,5 @@ export default function ProductsPage() {
     </>
   )
 }
+
+    
