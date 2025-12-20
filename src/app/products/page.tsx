@@ -120,16 +120,22 @@ export default function ProductsPage() {
       setOrders(prevOrders => {
         return prevOrders.map(order => {
           let orderTotal = 0;
+          let productFoundInOrder = false;
           const updatedProducts = order.products.map(p => {
             if (p.id === editingProduct.id) {
-              const updatedProduct = { ...p, price: editingProduct.price };
+              productFoundInOrder = true;
+              const updatedProduct = { ...p, price: editingProduct.price, name: editingProduct.name };
               orderTotal += updatedProduct.price * updatedProduct.quantity;
               return updatedProduct;
             }
             orderTotal += p.price * p.quantity;
             return p;
           });
-          return { ...order, products: updatedProducts, total: orderTotal };
+
+          if (productFoundInOrder) {
+            return { ...order, products: updatedProducts, total: orderTotal };
+          }
+          return order;
         });
       });
 
@@ -182,7 +188,7 @@ export default function ProductsPage() {
           </div>
           <Button size="sm" className="gap-1 shrink-0" onClick={() => setIsAddProductDialogOpen(true)}>
             <PlusCircle className="h-4 w-4" />
-            <span className="sm:inline">Add Product</span>
+            <span className="hidden sm:inline">Add Product</span>
           </Button>
         </div>
         <Card>
@@ -431,5 +437,3 @@ export default function ProductsPage() {
     </>
   )
 }
-
-    
