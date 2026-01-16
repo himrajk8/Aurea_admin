@@ -95,7 +95,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             strokeLinejoin="round"
             className="h-6 w-6 text-primary"
           >
-            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+            <rect width="18" height="18" x="3" y="3" rx="2" />
+            <rect width="8" height="8" x="8" y="8" rx="2" />
           </svg>
           <span>Admin</span>
         </Link>
@@ -144,7 +145,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               strokeLinejoin="round"
               className="h-6 w-6 text-primary"
             >
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <rect width="8" height="8" x="8" y="8" rx="2" />
             </svg>
             <span>Admin</span>
           </Link>
